@@ -4,8 +4,8 @@ HEADLESS = "$(CHROME)" --headless=new --disable-gpu --hide-scrollbars --allow-fi
 PAGE ?= index.html
 # The master cut of the film, rendered in the hammerola repository's promo/ (not tracked there).
 SRC ?= ../hammerola/promo/hammerola-promo-v4.mp4
-# Second of the film the poster is taken from.
-POSTER_AT ?= 0
+# Second of the film the poster is taken from: the cabinet in the hub, no caption or tag over it.
+POSTER_AT ?= 101.8
 
 .PHONY: help serve shots video clean
 
@@ -28,7 +28,7 @@ shots:
 # GitHub refuses a file over 100 MB and Pages does not serve LFS objects, so the film is a
 # plain file re-encoded to stay well under that; faststart lets it play while it loads.
 video:
-	ffmpeg -v error -y -i $(SRC) -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p \
+	ffmpeg -v error -y -i $(SRC) -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p \
 		-c:a aac -b:a 128k -movflags +faststart video/hammerola-promo.mp4
 	ffmpeg -v error -y -ss $(POSTER_AT) -i $(SRC) -frames:v 1 -q:v 3 video/poster.jpg
 	@ls -l video/
