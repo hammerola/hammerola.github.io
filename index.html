@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hammerola — the hub for hardware your agent builds</title>
+<meta name="description" content="Your agent models the part in code and pushes it; hammerola builds it and shows it in a browser — the 3D model, the KiCad board, every revision — for you and anyone you send the link to. Notes you pin to the model go back to the agent.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="https://rybbit.vvzvlad.xyz/api/script.js" defer data-site-id="8"></script>
+</head>
+<body>
+
+<header class="hero">
+  <p class="wordmark"><img src="img/mark.svg" width="56" height="56" alt="">hammerola</p>
+  <h1>See, share and discuss what your agent builds</h1>
+  <p class="lead">The agent models a part in code — a CadQuery model, a KiCad board — and pushes it. The hub builds it
+    and shows it in a browser: turn it, cut through it, open the board, send the link to someone. A note you pin to the
+    model goes back to the agent, and the next revision answers it.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/hammerola/hammerola">Source on GitHub</a>
+    <a class="btn" href="https://github.com/hammerola/hammerola#how-it-works">How it works</a>
+  </div>
+</header>
+
+<main>
+
+<section class="film" id="video">
+  <video controls playsinline preload="metadata" poster="video/poster.jpg" width="1920" height="1080">
+    <source src="video/hammerola-promo.mp4" type="video/mp4">
+  </video>
+  <p class="caption">An agent builds a speaker cabinet on a ceiling mount and the amplifier board inside it, from
+    scratch; notes left on the hub change both.</p>
+</section>
+
+<section class="notes">
+  <div>
+    <h3>The part in the browser</h3>
+    <p>Each part in its own colour, a section through anything, parts dragged aside, a lid swung and a drawer slid
+      along the joints the model declares. Measure it, and download it as STEP, STL or 3MF. No CAD application is
+      needed anywhere: the model is Python, and the kernel that computes it is in the hub.</p>
+  </div>
+  <div>
+    <h3>The board beside it</h3>
+    <p>A KiCad schematic, its board and the board's 3D model, linked: a part picked in one is picked in the others,
+      and its datasheet is a click away. The BOM doubles as an assembly helper, and the Gerbers are one zip — what
+      goes to the fab.</p>
+  </div>
+  <div>
+    <h3>Notes to the agent</h3>
+    <p>Click a spot on the model or the board and leave a note there. It is pinned to that point, with the camera
+      angle it was written from; the agent reads it with <code>hammerola comments</code>, picture and all, fixes the
+      code and pushes the next revision.</p>
+  </div>
+  <div>
+    <h3>Every revision stays</h3>
+    <p>A revision is a commit, and its address never changes and never expires: a link pasted into a chat shows the
+      same geometry a year later. Put two revisions side by side to see what a note changed.</p>
+  </div>
+  <div>
+    <h3>Shared on your terms</h3>
+    <p>Accounts with a role on each project: read, or write. A project stays closed until its guest view is turned
+      on; the STEP, STL and 3MF leave only with an account's token or a link made with the files included.</p>
+  </div>
+  <div>
+    <h3>Publishing is <code>git push</code></h3>
+    <p>The hub computes the geometry itself, checks it, exports it and serves it — and only then lets the push in.
+      A build that fails refuses the push, with its log in the output.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a href="https://github.com/hammerola/hammerola">github.com/hammerola/hammerola</a> · the name is from “pianola”, a
+  mechanism that plays itself
+</footer>
+
+</body>
+</html>
