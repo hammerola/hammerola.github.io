@@ -7,8 +7,8 @@
 ## Структура проекта
 
 - `index.html`, `style.css` — единственная страница, дизайн Sega (https://seguar.github.io/hammerola-redesign/,
-  перенесён целиком): ролик с лентой моментов, пять шагов «How it works», вьювер, «From a message to a printed case»,
-  «A real project from a hub», карточки; светлая и тёмная тема; без сборки; `.nojekyll` — Pages отдаёт файлы как есть
+  перенесён целиком, кроме его самодельного вьювера «A real project from a hub»): ролик с лентой моментов, пять шагов
+  «How it works», вьювер, «From a message to a printed case», карточки; светлая и тёмная тема; без сборки; `.nojekyll` — Pages отдаёт файлы как есть
 - `js/site.js` — тема, лента моментов, шаги. `MOMENTS` в нём и `data-moments` карточек в `index.html` — секунды
   ролика; перемонтировали ролик — переставить их по кадрам
 - `js/viewer.js` + `_v/` + `project/c4dc5028b593/1210364…/` — настоящий вьювер хаба в «Try the viewer»: статическая
@@ -21,8 +21,7 @@
   `templates/build.html` хаба (без `og:` и `hmr-feature-*`, в которых живой HTML несёт домен хаба, и со строкой
   `<script src="/js/hubtheme.js">` в `<head>`).
   Лицензии `_v/ecad-viewer-LICENSE.md`, `_v/wasm-gerber-renderer-LICENSE.txt` — из `static/_v/` хаба
-- `js/flow.js`, `flow/` — раздел Sega о корпусе ESP32 от просьбы до печати; `js/hub.js`, `hub/` — выход сборки этого
-  корпуса с хаба Sega статическими файлами (сетки, рендеры, лог, diff, код)
+- `js/flow.js`, `flow/` — раздел Sega о корпусе ESP32 от просьбы до печати
 - `video/hammerola-promo.mp4` — веб-копия ролика, `video/poster.jpg` — кадр-обложка; делает `make video` из мастера
   `SRC` (по умолчанию `../hammerola/promo/hammerola-promo-v4.mp4`; `promo/` в репозитории хаба не отслеживается).
   Ролик хранится здесь, а не в репозитории с кодом (владелец: «ролик будет хранится в репе сайта, а не в репе с

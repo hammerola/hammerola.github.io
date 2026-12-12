@@ -44,7 +44,6 @@
       <a href="#how">How it works</a>
       <a href="#try">Try the viewer</a>
       <a href="#flow">Request to print</a>
-      <a href="#hub">A real project</a>
       <a href="#features">What the hub does</a>
       <a href="https://github.com/hammerola/hammerola">GitHub</a>
     </nav>
@@ -227,9 +226,8 @@
           </ol>
           <p>The hub built both pushes and ran 23 checks on each. On the case they cover the board fitting with no
             overlap, the plug reaching the socket, the lid snap's geometry and the thickness against the gap.</p>
-          <a class="btn small" href="#hub">Open this build in the viewer</a>
         </div>
-        <figure class="fl-fig"><img src="hub/rev2/hub-iso.png" alt="The hub's render of the published case, revision 2" width="900" height="600" loading="lazy">
+        <figure class="fl-fig"><img src="flow/hub-iso.png" alt="The hub's render of the published case, revision 2" width="900" height="600" loading="lazy">
           <figcaption>The hub's own render of revision 2.</figcaption></figure>
       </div>
     </div>
@@ -317,100 +315,6 @@
   </dialog>
 </section>
 
-<section class="hubproj" id="hub" aria-labelledby="hub-h">
-  <h2 id="hub-h">A real project from a hub</h2>
-  <p class="sec-lead">An ESP32 DevKit case an agent modelled and built on a self-hosted hub. Everything below is that
-    build's own output, copied here as static files: meshes, the hub's renders, its numbers, log, diff and code.</p>
-  <div class="hp" id="hp">
-    <div class="hp-head">
-      <div class="hp-title">
-        <b id="hp-title">Thin pin-covering case for a 38-pin ESP32 DevKit</b>
-        <span class="hp-id">project <code>esp32-devkit-case</code></span>
-      </div>
-      <div class="hp-revs" role="group" aria-label="Revision" id="hp-revs"></div>
-    </div>
-    <div class="hp-body">
-      <div class="stage hp-stage">
-        <canvas id="hp-canvas" role="img" aria-label="3D view of the hub's mesh for the selected revision. Drag to turn, scroll or pinch to zoom."></canvas>
-        <p class="stage-hint">Drag to turn, scroll or pinch to zoom</p>
-        <p class="stage-fallback" hidden>The 3D view needs WebGL. The hub's own renders are under Hub renders.</p>
-        <noscript><img class="hp-noscript" src="hub/rev2/hub-iso.png" alt="The hub's render of the ESP32 DevKit case, revision 2" width="900" height="600"></noscript>
-        <div class="viewbtns">
-          <button type="button" data-hview="left" aria-label="Turn left">&#x21B6;</button>
-          <button type="button" data-hview="right" aria-label="Turn right">&#x21B7;</button>
-          <button type="button" data-hview="in" aria-label="Zoom in">+</button>
-          <button type="button" data-hview="out" aria-label="Zoom out">&#x2212;</button>
-          <button type="button" data-hview="reset">Fit</button>
-        </div>
-      </div>
-      <div class="ctrls hp-ctrls">
-        <fieldset>
-          <legend>View</legend>
-          <div class="seg" role="group" aria-label="View" id="hp-views">
-            <button type="button" data-v="assembled" aria-pressed="true">Assembled</button>
-            <button type="button" data-v="inside" aria-pressed="false">Inside</button>
-            <button type="button" data-v="print" aria-pressed="false">Print plate</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Parts</legend>
-          <div class="chips" id="hp-parts"></div>
-        </fieldset>
-        <fieldset>
-          <legend>Section</legend>
-          <label class="check"><input type="checkbox" id="hp-cut"> Cut across the case</label>
-          <label class="range"><span>Cut position</span><input type="range" id="hp-cutx" min="-17" max="17" value="0" step="0.5" disabled><output for="hp-cutx" id="hp-cutx-o"><span class="v">0</span> <span class="u">mm</span></output></label>
-        </fieldset>
-        <fieldset>
-          <legend>The hub's numbers</legend>
-          <div id="hp-metrics"></div>
-        </fieldset>
-      </div>
-    </div>
-    <div class="hp-tabs">
-      <div class="tabstrip" role="tablist" aria-label="Build details">
-        <button type="button" role="tab" id="hpt-renders" aria-controls="hpp-renders" aria-selected="true">Hub renders</button>
-        <button type="button" role="tab" id="hpt-diff" aria-controls="hpp-diff" aria-selected="false">What changed</button>
-        <button type="button" role="tab" id="hpt-log" aria-controls="hpp-log" aria-selected="false">Build log</button>
-        <button type="button" role="tab" id="hpt-code" aria-controls="hpp-code" aria-selected="false">Code</button>
-        <button type="button" role="tab" id="hpt-files" aria-controls="hpp-files" aria-selected="false">Files</button>
-      </div>
-      <div class="hp-panel" role="tabpanel" id="hpp-renders" aria-labelledby="hpt-renders">
-        <p class="hp-lead">The hub draws these itself from what each build stores. Drag the handle to compare the two
-          revisions.</p>
-        <div class="compare" id="hp-compare">
-          <img src="hub/rev1/hub-iso.png" alt="Revision 1, the block preview, as the hub draws it" width="900" height="600">
-          <div class="compare-top"><img src="hub/rev2/hub-iso.png" alt="Revision 2, the case, as the hub draws it" width="900" height="600"></div>
-          <span class="compare-tag l">1 Block preview</span><span class="compare-tag r">2 Case</span>
-          <input type="range" min="0" max="100" value="50" aria-label="Compare the revisions: left shows revision 1, right revision 2" id="hp-compare-r">
-        </div>
-        <details>
-          <summary>Six views and the print plate of the selected revision</summary>
-          <img class="hp-sheet" id="hp-sheet" src="hub/rev2/hub-views.png" alt="Six views of the selected revision, drawn by the hub" width="1808" height="842" loading="lazy">
-          <img class="hp-sheet" id="hp-plate" src="hub/rev2/hub-print.png" alt="The print plate of the selected revision, drawn by the hub" width="900" height="600" loading="lazy">
-        </details>
-      </div>
-      <div class="hp-panel" role="tabpanel" id="hpp-diff" aria-labelledby="hpt-diff" hidden>
-        <p class="hp-lead">What <code>hammerola diff</code> reports between the two revisions, in geometry and in code.</p>
-        <div id="hp-diff" class="hp-loading">Loading</div>
-      </div>
-      <div class="hp-panel" role="tabpanel" id="hpp-log" aria-labelledby="hpt-log" hidden>
-        <p class="hp-lead" id="hp-log-lead">The build log of the selected revision.</p>
-        <pre class="hp-pre" id="hp-log" tabindex="0">Loading</pre>
-      </div>
-      <div class="hp-panel" role="tabpanel" id="hpp-code" aria-labelledby="hpt-code" hidden>
-        <p class="hp-lead">The model is Python: <code>model.py</code> of revision 2, as the agent wrote it. Each value says
-          whether it was measured, derived or estimated, and where from.</p>
-        <pre class="hp-pre code" id="hp-code" tabindex="0">Loading</pre>
-      </div>
-      <div class="hp-panel" role="tabpanel" id="hpp-files" aria-labelledby="hpt-files" hidden>
-        <p class="hp-lead">The printables of revision 2, as the hub exported them.</p>
-        <ul class="hp-files" id="hp-files"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="features" id="features" aria-labelledby="feat-h">
   <div class="sec-head">
     <h2 id="feat-h">What the hub does</h2>
@@ -472,7 +376,6 @@
 
 <script src="js/site.js"></script>
 <script src="js/viewer.js"></script>
-<script src="js/hub.js"></script>
 <script src="js/flow.js"></script>
 
 </body>

@@ -13,34 +13,6 @@
   }
   H.store = store;
 
-  /* Script loading shared by the viewers: each URL loads once, in order. */
-  H.THREE_URL = "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js";
-  H.ORBIT_URL = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js";
-  H.STL_URL = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js";
-  var loading = {};
-  function lib(url) {
-    if (!loading[url]) {
-      loading[url] = new Promise(function (ok, no) {
-        var s = document.createElement("script");
-        s.src = url;
-        s.onload = ok;
-        s.onerror = function () { delete loading[url]; no(new Error("could not load " + url)); };
-        document.head.appendChild(s);
-      });
-    }
-    return loading[url];
-  }
-  H.libs = function (urls) {
-    return urls.reduce(function (p, u) { return p.then(function () { return lib(u); }); }, Promise.resolve());
-  };
-  /* Run fn once, when el comes within 400 px of the viewport. */
-  H.whenNear = function (el, fn) {
-    if (!("IntersectionObserver" in window)) return fn();
-    var io = new IntersectionObserver(function (es) {
-      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); fn(); }
-    }, { rootMargin: "400px 0px" });
-    io.observe(el);
-  };
   function $(s, el) { return (el || document).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
   function el(tag, cls, text) {
@@ -244,7 +216,4 @@
     var d = $("details", card);
     card.insertBefore(box, d || null);
   });
-
-  H.fmt = fmt;
-  H.moments = MOMENTS;
 })();
