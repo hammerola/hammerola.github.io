@@ -1,0 +1,316 @@
+{
+ "pid": "c4dc5028b593",
+ "project": "rs100_speaker",
+ "title": "Ceiling-hung swivel speaker cabinet for a Dayton RS100-4 (rs100_speaker)",
+ "commit": "1210364da42db134ec19e1066683162115e3e293",
+ "dev": false,
+ "built": "2026-12-11T12:47:49Z",
+ "published": "2026-12-11T12:47:53.368Z",
+ "views": [
+  {
+   "id": "assembled",
+   "name": "assembled",
+   "file": "assembled.json",
+   "parts": [
+    "ceiling",
+    "ceiling_mount",
+    "swivel_bolt",
+    "swivel_washer",
+    "ceiling_screw",
+    "cabinet",
+    "back_panel",
+    "gasket",
+    "driver",
+    "driver_screw",
+    "back_screw",
+    "swivel_nut",
+    "amp_pcb",
+    "amp_parts_ffffff",
+    "amp_parts_cccccc",
+    "amp_parts_664433",
+    "amp_parts_ddddcc",
+    "amp_parts_111111",
+    "amp_parts_222222",
+    "amp_parts_aaaa99",
+    "amp_parts_444444",
+    "amp_parts_aa2211",
+    "amp_parts_ddbb77",
+    "amp_mask",
+    "amp_silk",
+    "amp_copper",
+    "board_screw"
+   ],
+   "bytes": 5451686,
+   "gzip": 903688,
+   "overview": "assembled.stl",
+   "preview": "assembled_preview.png",
+   "card": "assembled_card.png"
+  },
+  {
+   "id": "inside",
+   "name": "inside (back panel off)",
+   "file": "inside.json",
+   "parts": [
+    "ceiling_mount",
+    "swivel_bolt",
+    "swivel_washer",
+    "cabinet",
+    "driver",
+    "swivel_nut",
+    "back_panel",
+    "amp_pcb",
+    "amp_parts_ffffff",
+    "amp_parts_cccccc",
+    "amp_parts_664433",
+    "amp_parts_ddddcc",
+    "amp_parts_111111",
+    "amp_parts_222222",
+    "amp_parts_aaaa99",
+    "amp_parts_444444",
+    "amp_parts_aa2211",
+    "amp_parts_ddbb77",
+    "amp_mask",
+    "amp_silk",
+    "amp_copper",
+    "board_screw"
+   ],
+   "bytes": 3962735,
+   "gzip": 589344
+  },
+  {
+   "id": "print",
+   "name": "as printed",
+   "file": "print.json",
+   "parts": [
+    "cabinet",
+    "back_panel",
+    "ceiling_mount"
+   ],
+   "bytes": 1138297,
+   "gzip": 163869,
+   "overview": "print.stl",
+   "plates": {
+    "1": "print.3mf"
+   },
+   "preview": "print_preview.png",
+   "card": "print_card.png"
+  }
+ ],
+ "parts": {
+  "cabinet": {
+   "kind": "printable",
+   "files": {
+    "step": "cabinet.step",
+    "stl": "cabinet.stl",
+    "3mf": "cabinet.3mf"
+   },
+   "preview": "cabinet_preview.png",
+   "note": "prints standing on its front face, open back up; PETG, 4 perimeters"
+  },
+  "back_panel": {
+   "kind": "printable",
+   "files": {
+    "step": "back_panel.step",
+    "stl": "back_panel.stl",
+    "3mf": "back_panel.3mf"
+   },
+   "preview": "back_panel_preview.png",
+   "note": "closes the box over the foam gasket with 4x ST2.9x19"
+  },
+  "ceiling_mount": {
+   "kind": "printable",
+   "files": {
+    "step": "ceiling_mount.step",
+    "stl": "ceiling_mount.stl",
+    "3mf": "ceiling_mount.3mf"
+   },
+   "preview": "ceiling_mount_preview.png",
+   "note": "put the M6 bolt in the hex pocket BEFORE screwing the plate to the ceiling"
+  },
+  "driver": {
+   "kind": "hardware",
+   "note": "Dayton Audio RS100-4, 4 in Reference full-range, 4 ohm (PE 295-378)"
+  },
+  "driver_screw": {
+   "kind": "hardware",
+   "note": "ST4.2x19 DIN 7981 C pan head, 6 pcs"
+  },
+  "back_screw": {
+   "kind": "hardware",
+   "note": "ST2.9x19 DIN 7981 C pan head, 4 pcs"
+  },
+  "gasket": {
+   "kind": "hardware",
+   "note": "self-adhesive EPDM foam tape 6x3 mm, ~580 mm, on the back rim"
+  },
+  "swivel_bolt": {
+   "kind": "hardware",
+   "note": "M6x60 DIN 931 8.8 hex bolt"
+  },
+  "swivel_washer": {
+   "kind": "hardware",
+   "note": "DIN 125 M6 washer, 2 pcs"
+  },
+  "swivel_nut": {
+   "kind": "hardware",
+   "note": "DIN 985 M6 nyloc; its tightness sets how stiffly the cabinet turns"
+  },
+  "ceiling_screw": {
+   "kind": "hardware",
+   "note": "4x35 DIN 7997 countersunk wood screw, 3 pcs (+ 6 mm plugs in concrete)"
+  },
+  "board_screw": {
+   "kind": "hardware",
+   "note": "ST2.9x6.5 DIN 7981 C pan head, 2 pcs: amp board onto its posts"
+  },
+  "amp_pcb": {
+   "kind": "hardware"
+  },
+  "amp_parts_ffffff": {
+   "kind": "mock"
+  },
+  "amp_parts_cccccc": {
+   "kind": "mock"
+  },
+  "amp_parts_664433": {
+   "kind": "mock"
+  },
+  "amp_parts_ddddcc": {
+   "kind": "mock"
+  },
+  "amp_parts_111111": {
+   "kind": "mock"
+  },
+  "amp_parts_222222": {
+   "kind": "mock"
+  },
+  "amp_parts_aaaa99": {
+   "kind": "mock"
+  },
+  "amp_parts_444444": {
+   "kind": "mock"
+  },
+  "amp_parts_aa2211": {
+   "kind": "mock"
+  },
+  "amp_parts_ddbb77": {
+   "kind": "mock"
+  },
+  "amp_mask": {
+   "kind": "mock"
+  },
+  "amp_silk": {
+   "kind": "mock"
+  },
+  "amp_copper": {
+   "kind": "mock"
+  },
+  "ceiling": {
+   "kind": "mock",
+   "note": "the ceiling"
+  }
+ },
+ "documents": [
+  {
+   "id": "kicad__amp.kicad_sch",
+   "name": "Amplifier schematic",
+   "type": "schematic",
+   "file": "kicad/amp.kicad_sch",
+   "bytes": 88583,
+   "kicad": {
+    "schematics": [
+     "kicad/amp.kicad_sch"
+    ],
+    "project": "kicad/amp.kicad_pro"
+   }
+  },
+  {
+   "id": "kicad__amp.kicad_pcb",
+   "name": "Amplifier board",
+   "type": "board",
+   "file": "kicad/amp.kicad_pcb",
+   "bytes": 224214,
+   "kicad": {
+    "project": "kicad/amp.kicad_pro"
+   }
+  },
+  {
+   "id": "kicad__amp.glb",
+   "name": "Amplifier board, 3D",
+   "type": "board3d",
+   "file": "kicad/amp.glb",
+   "bytes": 1697856
+  },
+  {
+   "id": "kicad__fab__amp-gerbers.zip",
+   "name": "Amplifier Gerbers + drills",
+   "type": "gerbers",
+   "file": "kicad/fab/amp-gerbers.zip",
+   "bytes": 42812
+  },
+  {
+   "id": "kicad__fab__amp-bom.csv",
+   "name": "Amplifier BOM (LCSC, prices)",
+   "type": "text",
+   "file": "kicad/fab/amp-bom.csv",
+   "bytes": 2719
+  },
+  {
+   "id": "kicad__fab__amp-cpl.csv",
+   "name": "Amplifier pick-and-place (CPL)",
+   "type": "text",
+   "file": "kicad/fab/amp-cpl.csv",
+   "bytes": 1462
+  },
+  {
+   "id": "kicad__ds__PAM8302A.pdf",
+   "name": "PAM8302A datasheet",
+   "type": "pdf",
+   "file": "kicad/ds/PAM8302A.pdf",
+   "bytes": 1520188,
+   "hidden": true
+  },
+  {
+   "id": "kicad__ds__USB4125.pdf",
+   "name": "GCT USB4125 drawing",
+   "type": "pdf",
+   "file": "kicad/ds/USB4125.pdf",
+   "bytes": 469688,
+   "hidden": true
+  },
+  {
+   "id": "kicad__ds__PJ-320D-4A.pdf",
+   "name": "PJ-320D-4A drawing",
+   "type": "pdf",
+   "file": "kicad/ds/PJ-320D-4A.pdf",
+   "bytes": 67387,
+   "hidden": true
+  },
+  {
+   "id": "kicad__ds__RK09K.pdf",
+   "name": "ALPS RK09K datasheet",
+   "type": "pdf",
+   "file": "kicad/ds/RK09K.pdf",
+   "bytes": 307521,
+   "hidden": true
+  },
+  {
+   "id": "kicad__ds__JST_XH.pdf",
+   "name": "JST XH datasheet",
+   "type": "pdf",
+   "file": "kicad/ds/JST_XH.pdf",
+   "bytes": 193920,
+   "hidden": true
+  },
+  {
+   "id": "kicad__ds__APA1606SURCK.pdf",
+   "name": "Kingbright APA1606SURCK",
+   "type": "pdf",
+   "file": "kicad/ds/APA1606SURCK.pdf",
+   "bytes": 461006,
+   "hidden": true
+  }
+ ],
+ "message": "Vented cabinet with a bass port, rounded front edges; power LED on the amp board",
+ "variant": "main"
+}

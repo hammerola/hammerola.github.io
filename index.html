@@ -1,80 +1,479 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>hammerola — the hub for hardware your agent builds</title>
-<meta name="description" content="Your agent models the part in code and pushes it; hammerola builds it and shows it in a browser — the 3D model, the KiCad board, every revision — for you and anyone you send the link to. Notes you pin to the model go back to the agent.">
+<meta name="description" content="Your agent models the part in code and pushes it; hammerola builds it and shows it in a browser: the 3D model, the KiCad board, every revision, for you and anyone you send the link to. Notes you pin to the model go back to the agent.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1117" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<script>
+  /* Theme before first paint: a stored choice wins, otherwise light. */
+  (function () {
+    var t = "light";
+    try { t = localStorage.getItem("hammerola-redesign:theme") || "light"; } catch (e) {}
+    if (t === "auto") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", t);
+    document.documentElement.classList.add("js");
+  })();
+</script>
 <link rel="stylesheet" href="style.css">
 <script src="https://rybbit.vvzvlad.xyz/api/script.js" defer data-site-id="8"></script>
 </head>
 <body>
 
-<header class="hero">
-  <p class="wordmark"><img src="img/mark.svg" width="56" height="56" alt="">hammerola</p>
-  <h1>See, share and discuss what your agent builds</h1>
-  <p class="lead">The agent models a part in code — a CadQuery model, a KiCad board — and pushes it. The hub builds it
-    and shows it in a browser: turn it, cut through it, open the board, send the link to someone. A note you pin to the
-    model goes back to the agent, and the next revision answers it.</p>
-  <div class="actions">
-    <a class="btn primary" href="https://github.com/hammerola/hammerola">Source on GitHub</a>
-    <a class="btn" href="https://github.com/hammerola/hammerola#how-it-works">How it works</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="hammerola, back to top">
+      <svg class="mark" viewBox="0 0 48 48" width="28" height="28" aria-hidden="true" focusable="false">
+        <rect x="11" y="5" width="9" height="38" fill="var(--ink)"/>
+        <path d="M20 23.5h8a8.5 8.5 0 018.5 8.5v11" fill="none" stroke="var(--ink)" stroke-width="6.5"/>
+        <circle cx="15.5" cy="12" r="1.9" fill="var(--bg)"/>
+        <circle cx="15.5" cy="20" r="1.9" fill="var(--bg)"/>
+        <circle cx="15.5" cy="28" r="1.9" fill="var(--bg)"/>
+        <circle cx="15.5" cy="36" r="1.9" fill="var(--bg)"/>
+      </svg>
+      <span>hammerola</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#video">Film</a>
+      <a href="#how">How it works</a>
+      <a href="#try">Try the viewer</a>
+      <a href="#flow">Request to print</a>
+      <a href="#hub">A real project</a>
+      <a href="#features">What the hub does</a>
+      <a href="https://github.com/hammerola/hammerola">GitHub</a>
+    </nav>
+    <div class="theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="auto" aria-pressed="false">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
   </div>
 </header>
 
-<main>
+<main id="main">
 
-<section class="film" id="video">
-  <video controls playsinline preload="metadata" poster="video/poster.jpg" width="1920" height="1080">
-    <source src="video/hammerola-promo.mp4" type="video/mp4">
-  </video>
-  <p class="caption">An agent builds a speaker cabinet on a ceiling mount and the amplifier board inside it, from
-    scratch; notes left on the hub change both.</p>
+
+<section class="hero" id="top">
+  <h1>See, share and discuss what your agent builds</h1>
+  <p class="lead">Your agent models a part in code, a CadQuery model or a KiCad board, and pushes it. The hub builds
+    it and shows it in a browser, for you and anyone you send the link to.</p>
+  <div class="actions">
+    <a class="btn primary" href="https://github.com/hammerola/hammerola">Source on GitHub</a>
+    <a class="btn" href="#try">Try the viewer</a>
+  </div>
+  <dl class="facts">
+    <div><dt>Model</dt><dd>CadQuery, in Python</dd></div>
+    <div><dt>Board</dt><dd>KiCad schematic, PCB and 3D</dd></div>
+    <div><dt>Downloads</dt><dd>STEP, STL, 3MF, Gerbers</dd></div>
+    <div><dt>Publish</dt><dd><code>git push</code></dd></div>
+  </dl>
 </section>
 
-<section class="notes">
-  <div>
-    <h3>The part in the browser</h3>
-    <p>Each part in its own colour, a section through anything, parts dragged aside, a lid swung and a drawer slid
-      along the joints the model declares. Measure it, and download it as STEP, STL or 3MF. No CAD application is
-      needed anywhere: the model is Python, and the kernel that computes it is in the hub.</p>
+<section class="film" id="video" aria-labelledby="film-h">
+  <h2 id="film-h" class="vh">The film</h2>
+  <figure>
+    <video id="film" controls playsinline preload="metadata" poster="video/poster.jpg" width="1920" height="1080">
+      <source src="video/hammerola-promo.mp4" type="video/mp4">
+    </video>
+    <div class="timeline" id="timeline" hidden>
+      <div class="tl-track" aria-hidden="true"><div class="tl-played"></div></div>
+      <div class="tl-marks" role="group" aria-label="Moments in the film"></div>
+      <p class="tl-now" aria-live="polite"><span class="tl-step"></span><span class="tl-label">Pick a moment, or a step below</span></p>
+    </div>
+    <figcaption>An agent builds a speaker cabinet, its ceiling mount and the amplifier board inside, then revises
+      both from notes.</figcaption>
+  </figure>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <p class="sec-lead">One loop between the agent and the people who look at its work. Pick a step to see it in the
+    film.</p>
+  <div class="loop">
+    <div class="steps" role="tablist" aria-label="Steps of the loop">
+      <button type="button" role="tab" id="tab-1" aria-controls="step-1" aria-selected="true"><span class="n">1</span><b>The agent models it</b><span class="sub">Python for the part, KiCad for the board</span></button>
+      <button type="button" role="tab" id="tab-2" aria-controls="step-2" aria-selected="false"><span class="n">2</span><b>It pushes</b><span class="sub"><code>git push</code> to the hub</span></button>
+      <button type="button" role="tab" id="tab-3" aria-controls="step-3" aria-selected="false"><span class="n">3</span><b>The hub builds it</b><span class="sub">or refuses the push, with the log</span></button>
+      <button type="button" role="tab" id="tab-4" aria-controls="step-4" aria-selected="false"><span class="n">4</span><b>You look and pin notes</b><span class="sub">in the browser, from a link</span></button>
+      <button type="button" role="tab" id="tab-5" aria-controls="step-5" aria-selected="false"><span class="n">5</span><b>The agent revises</b><span class="sub">reads the notes, pushes again</span></button>
+    </div>
+    <div class="panels">
+      <div class="panel" role="tabpanel" id="step-1" aria-labelledby="tab-1" data-step="1">
+        <p>The agent writes the part as a CadQuery model in Python and draws the board in KiCad, from what you asked for
+          and the datasheets it reads.</p>
+        <div class="moments" data-step="1"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="step-2" aria-labelledby="tab-2" data-step="2">
+        <p>Publishing is a push to the hub, the same as to any git remote. A revision is the commit it pushed.</p>
+        <div class="moments" data-step="2"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="step-3" aria-labelledby="tab-3" data-step="3">
+        <p>The hub computes the geometry, checks it, exports it and serves it, and only then accepts the push. A build
+          that fails refuses the push, with its log in the output.</p>
+        <div class="moments" data-step="3"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="step-4" aria-labelledby="tab-4" data-step="4">
+        <p>Open the link in a browser. Turn the part, hide parts, cut through it, open the board, and click a spot to
+          pin a note there.</p>
+        <div class="moments" data-step="4"></div>
+      </div>
+      <div class="panel" role="tabpanel" id="step-5" aria-labelledby="tab-5" data-step="5">
+        <p>The agent reads the notes with <code>hammerola comments</code>, picture and all, changes the code and pushes
+          the next revision.</p>
+        <div class="moments" data-step="5"></div>
+      </div>
+    </div>
   </div>
-  <div>
-    <h3>The board beside it</h3>
-    <p>A KiCad schematic, its board and the board's 3D model, linked: a part picked in one is picked in the others,
-      and its datasheet is a click away. The BOM doubles as an assembly helper, and the Gerbers are one zip — what
-      goes to the fab.</p>
+</section>
+
+<section class="try" id="try" aria-labelledby="try-h">
+  <h2 id="try-h">Try the viewer</h2>
+  <p class="sec-lead">The cabinet from the film in the hub's own viewer: the page the hub serves for that revision,
+    copied here as static files. Turn it, hide or cut through parts, swing it on its mount, measure it, and open the
+    amplifier board. Notes need an account on a hub.</p>
+  <div class="viewer">
+    <iframe name="hmr-pane" src="project/c4dc5028b593/1210364da42db134ec19e1066683162115e3e293/" loading="lazy"
+      title="The speaker cabinet from the film in the hammerola viewer"></iframe>
   </div>
-  <div>
-    <h3>Notes to the agent</h3>
-    <p>Click a spot on the model or the board and leave a note there. It is pinned to that point, with the camera
-      angle it was written from; the agent reads it with <code>hammerola comments</code>, picture and all, fixes the
-      code and pushes the next revision.</p>
+  <p class="viewer-more"><a href="project/c4dc5028b593/1210364da42db134ec19e1066683162115e3e293/">Open the viewer on its own page</a></p>
+</section>
+
+<section class="flow" id="flow" aria-labelledby="flow-h">
+  <h2 id="flow-h">From a message to a printed case</h2>
+  <p class="sec-lead">The same ESP32 case, end to end: a request typed into an agent chat with three phone photos, a
+    model on the hub, a print job sent to a lab Bambu X1C, the printer's own timelapse and the part in use.
+    Times are UTC on 11 December 2026.</p>
+  <div class="fl" id="fl">
+    <div class="fl-rail" role="tablist" aria-label="Stages of the flow">
+      <button type="button" role="tab" id="flt-1" aria-controls="flp-1" aria-selected="true"><span class="n">1</span><b>Request</b><span class="tm">12:44</span></button>
+      <button type="button" role="tab" id="flt-2" aria-controls="flp-2" aria-selected="false"><span class="n">2</span><b>Photos</b><span class="tm">12:44</span></button>
+      <button type="button" role="tab" id="flt-3" aria-controls="flp-3" aria-selected="false"><span class="n">3</span><b>Model on the hub</b><span class="tm">12:51</span></button>
+      <button type="button" role="tab" id="flt-4" aria-controls="flp-4" aria-selected="false"><span class="n">4</span><b>Print job</b><span class="tm">13:06</span></button>
+      <button type="button" role="tab" id="flt-5" aria-controls="flp-5" aria-selected="false"><span class="n">5</span><b>Timelapse</b><span class="tm">13:46</span></button>
+      <button type="button" role="tab" id="flt-6" aria-controls="flp-6" aria-selected="false"><span class="n">6</span><b>Result</b><span class="tm">later</span></button>
+    </div>
+
+    <div class="fl-panel" role="tabpanel" id="flp-1" aria-labelledby="flt-1">
+      <div class="fl-cols">
+        <div>
+          <h3>A chat with the agent</h3>
+          <p>The request went into a T3 Code thread from a phone. Earlier in that thread the user had already asked
+            for a case for a first board, to print in PETG and to use the hammerola hub. This board was the second
+            one.</p>
+          <p class="fl-note">The user's messages are quoted as sent. The agent's replies are shortened.</p>
+          <button type="button" class="btn small" id="fl-replay">Replay the chat</button>
+        </div>
+        <ol class="chat" id="fl-chat" aria-label="The chat, in order">
+          <li class="msg me"><span class="who">User <time>12:44</time></span>
+            <p>Do the same for second board, but it should fit in space on third picture</p>
+            <span class="att"><button type="button" data-fl-goto="2" aria-label="Photo 1, board front: open the photos stage"><img src="flow/photo-front.jpg" alt="" width="48" height="72"></button><button type="button" data-fl-goto="2" aria-label="Photo 2, board back: open the photos stage"><img src="flow/photo-back.jpg" alt="" width="48" height="72"></button><button type="button" data-fl-goto="2" aria-label="Photo 3, the gap: open the photos stage"><img src="flow/photo-gap.jpg" alt="" width="94" height="72"></button></span>
+          </li>
+          <li class="msg ag"><span class="who">Agent <time>12:45</time></span>
+            <p>A wide 38-pin DevKit, about 28 by 55 mm, pins out the back. The gap sets the case thickness, and the
+              photo is at an angle, so I can't measure it: my guess is 15 to 20 mm. What's the narrowest point?</p></li>
+          <li class="msg me"><span class="who">User <time>12:46</time></span><p>17mm is fine</p></li>
+          <li class="msg ag"><span class="who">Agent <time>12:51</time></span>
+            <p>The case is 16.5 mm thick, so it fits the 17 mm gap. It's published on hammerola, 23 checks pass, and
+              it's uploaded to the X1C. The first case may still be on the plate: tell me when it's clear.</p></li>
+          <li class="msg me"><span class="who">User <time>13:06</time></span><p>So</p></li>
+          <li class="msg ag"><span class="who">Agent <time>13:06</time></span>
+            <p>The plate looks empty on the X1C camera. Taking your "So" as the go-ahead and starting the print.</p></li>
+          <li class="msg ag"><span class="who">Agent <time>13:20</time></span>
+            <p>Filament loaded, past the first layers. It should finish around 13:46.</p></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="fl-panel" role="tabpanel" id="flp-2" aria-labelledby="flt-2">
+      <h3>Three photos, read as constraints</h3>
+      <p>No drawing and no calipers: the agent scaled the board from the module and the 2.54 mm pin pitch, and wrote
+        down what each photo constrains. Select a number to find it on the photo.</p>
+      <button type="button" class="btn small mk-toggle" aria-pressed="true">Show the marks</button>
+      <div class="fl-photos">
+        <figure class="mk"><div class="mk-img"><img src="flow/photo-front.jpg" alt="Front of the ESP32 DevKit: the ESP-WROOM-32 module, USB chip, RST and BOOT buttons by the micro-USB socket" width="480" height="726" loading="lazy"><button type="button" class="pin" data-mk="1" style="left:50%;top:33%" aria-label="1: ESP32 module, the tallest part: the lid has to clear it">1</button><button type="button" class="pin" data-mk="2" style="left:30%;top:92%" aria-label="2: RST button: a toothpick hole above it">2</button><button type="button" class="pin" data-mk="3" style="left:72%;top:92%" aria-label="3: BOOT button: a second toothpick hole">3</button><button type="button" class="pin" data-mk="4" style="left:50%;top:94%" aria-label="4: Micro-USB socket: the plug comes in through the end">4</button><button type="button" class="pin" data-mk="5" style="left:19%;top:55%" aria-label="5: Pin rows at 2.54 mm pitch: the scale for the whole photo">5</button><button type="button" class="zoom" data-full="flow/photo-front.jpg" aria-label="Enlarge: board front">Enlarge</button></div>
+          <figcaption><b>Front.</b> The module is the tallest part, so the lid has to clear it. The RST and BOOT
+            buttons sit either side of the USB socket, so they get toothpick holes.<ol class="mk-list"><li data-mk="1">ESP32 module, the tallest part: the lid has to clear it</li><li data-mk="2">RST button: a toothpick hole above it</li><li data-mk="3">BOOT button: a second toothpick hole</li><li data-mk="4">Micro-USB socket: the plug comes in through the end</li><li data-mk="5">Pin rows at 2.54 mm pitch: the scale for the whole photo</li></ol></figcaption></figure>
+        <figure class="mk"><div class="mk-img"><img src="flow/photo-back.jpg" alt="Back of the board: yellow pin headers along both long edges, otherwise bare" width="480" height="726" loading="lazy"><button type="button" class="pin" data-mk="1" style="left:19%;top:50%" aria-label="1: Header plastic, pins pointing out the back: they go down into the base">1</button><button type="button" class="pin" data-mk="2" style="left:50%;top:42%" aria-label="2: Bare back: the two ribs carry the board here">2</button><button type="button" class="pin" data-mk="3" style="left:47.5%;top:87%" aria-label="3: USB socket solder holes: the ribs stop short of them">3</button><button type="button" class="zoom" data-full="flow/photo-back.jpg" aria-label="Enlarge: board back">Enlarge</button></div>
+          <figcaption><b>Back.</b> The pins point out the back. The bare middle carries the board on two ribs, clear
+            of the four USB solder holes.<ol class="mk-list"><li data-mk="1">Header plastic, pins pointing out the back: they go down into the base</li><li data-mk="2">Bare back: the two ribs carry the board here</li><li data-mk="3">USB socket solder holes: the ribs stop short of them</li></ol></figcaption></figure>
+        <figure class="mk"><div class="mk-img"><img src="flow/photo-gap.jpg" alt="The board standing on edge in a narrow gap beside a wall, USB cable leaving downwards" width="480" height="368" loading="lazy"><button type="button" class="zoom" data-full="flow/photo-gap.jpg" aria-label="Enlarge: the gap">Enlarge</button></div>
+          <figcaption><b>The gap.</b> The board stands on edge, USB end down. The gap's width becomes the case's
+            thickness: 17 mm, from the user's reply.</figcaption></figure>
+      </div>
+      <dl class="fl-facts">
+        <div><dt>Board width</dt><dd><span class="v">28.2</span> <span class="u">mm</span> <span class="src">from the photo, ±0.5 mm</span></dd></div>
+        <div><dt>Pin rows apart</dt><dd><span class="v">25.4</span> <span class="u">mm</span> <span class="src">from the photo</span></dd></div>
+        <div><dt>Gap</dt><dd><span class="v">17</span> <span class="u">mm</span> <span class="src">from the user's reply</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="fl-panel" role="tabpanel" id="flp-3" aria-labelledby="flt-3">
+      <div class="fl-cols">
+        <div>
+          <h3>Two revisions on the hub</h3>
+          <ol class="fl-list">
+            <li><b>Block preview.</b> The case as one box of its overall size around the board, pushed first so the
+              size could be checked before any detail.</li>
+            <li><b>The case.</b> A base with ribs and a snap lid, <span class="v">33</span> <span class="u">mm</span>
+              by <span class="v">58.8</span> <span class="u">mm</span> by <span class="v">16.5</span> <span class="u">mm</span>
+              closed. Before this push, a local check found a <span class="v">15</span> <span class="u">mm³</span>
+              overlap at the button bodies, and the agent fixed it.</li>
+          </ol>
+          <p>The hub built both pushes and ran 23 checks on each. On the case they cover the board fitting with no
+            overlap, the plug reaching the socket, the lid snap's geometry and the thickness against the gap.</p>
+          <a class="btn small" href="#hub">Open this build in the viewer</a>
+        </div>
+        <figure class="fl-fig"><img src="hub/rev2/hub-iso.png" alt="The hub's render of the published case, revision 2" width="900" height="600" loading="lazy">
+          <figcaption>The hub's own render of revision 2.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="fl-panel" role="tabpanel" id="flp-4" aria-labelledby="flt-4">
+      <div class="fl-cols">
+        <div>
+          <h3>Sliced, uploaded, started on a word</h3>
+          <ol class="fl-list">
+            <li><b>Slice.</b> The hub's printable STLs, sliced with the OrcaSlicer command line on the agent's machine.
+              Both parts lie flat, no supports.</li>
+            <li><b>Upload.</b> The job goes to the X1C over the lab network. Uploading starts nothing.</li>
+            <li><b>Check.</b> The agent looks at a frame from the printer's camera to see whether the plate is
+              empty.</li>
+            <li><b>Start.</b> Only after the user's go-ahead, at 13:06.</li>
+          </ol>
+          <dl class="fl-facts">
+            <div><dt>Printer</dt><dd>Bambu Lab X1 Carbon, 0.4 mm nozzle</dd></div>
+            <div><dt>Profile</dt><dd>0.20 mm Standard, textured PEI plate</dd></div>
+            <div><dt>Filament</dt><dd>Bambu PETG Translucent, AMS tray 1.1</dd></div>
+            <div><dt>Slicer estimate</dt><dd><span class="v">39</span> <span class="u">min</span>, <span class="v">12.6</span> <span class="u">g</span>, <span class="v">74</span> <span class="u">layers</span></dd></div>
+          </dl>
+        </div>
+        <figure class="fl-fig plate"><img src="flow/plate.png" alt="The slicer's preview of the plate: the open base and the flat lid side by side" width="512" height="512" loading="lazy">
+          <figcaption>The plate preview the slicer stored in the job.</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="fl-panel" role="tabpanel" id="flp-5" aria-labelledby="flt-5">
+      <h3>The printer's timelapse</h3>
+      <p>The X1C films every print from inside. Thirty-nine minutes of printing play in under four seconds, so slow
+        it down to watch the base walls and the ribs go up.</p>
+      <div class="fl-video">
+        <video id="fl-video" src="flow/timelapse.mp4" poster="flow/timelapse-poster.jpg" width="1280" height="786" muted playsinline loop preload="none" controls></video>
+      </div>
+      <div class="seg fl-speed" role="group" aria-label="Playback speed">
+        <button type="button" data-rate="0.25" aria-pressed="false">0.25×</button>
+        <button type="button" data-rate="0.5" aria-pressed="false">0.5×</button>
+        <button type="button" data-rate="1" aria-pressed="true">1×</button>
+      </div>
+      <p class="fl-note">The timelapse is copied from the printer as it was recorded, only scaled down. The printer's
+        clock was off, so its file name carries the wrong date.</p>
+    </div>
+
+    <div class="fl-panel" role="tabpanel" id="flp-6" aria-labelledby="flt-6">
+      <h3>In the hand: the first case</h3>
+      <p>The user's own photos, taken after printing. They show the case for the thread's first board, a 38-pin
+        NodeMCU ESP-32S, made by the same flow earlier that day and printed on the same X1C in the same PETG. It
+        differs from the DevKit case in two places: a hold-down pad under the lid, and a USB notch only in the end
+        wall. Select a number to find it on the photo.</p>
+      <button type="button" class="btn small mk-toggle" aria-pressed="true">Show the marks</button>
+      <div class="fl-results">
+        <figure class="mk"><div class="mk-img"><img src="flow/result-closed.jpg" alt="The printed blue translucent case, closed, with the micro-USB cable plugged into its end and two toothpick holes in the lid" width="900" height="484" loading="lazy"><button type="button" class="pin" data-mk="1" style="left:38.5%;top:38.5%" aria-label="1: Toothpick holes over the two buttons">1</button><button type="button" class="pin" data-mk="1" style="left:43%;top:58.5%" aria-label="1: Toothpick holes over the two buttons">1</button><button type="button" class="pin" data-mk="2" style="left:35.5%;top:50%" aria-label="2: Micro-USB plug, through the notch in the end wall">2</button><button type="button" class="pin" data-mk="3" style="left:60%;top:61%" aria-label="3: Seam: the lid&#x27;s skirt laps over the base wall">3</button><button type="button" class="pin" data-mk="4" style="left:63%;top:41%" aria-label="4: Hold-down pad under the roof, seen through the translucent PETG">4</button><button type="button" class="zoom" data-full="flow/result-closed.jpg" aria-label="Enlarge: the closed case">Enlarge</button></div>
+          <figcaption>Closed, with the cable in.<ol class="mk-list"><li data-mk="1">Toothpick holes over the two buttons</li><li data-mk="2">Micro-USB plug, through the notch in the end wall</li><li data-mk="3">Seam: the lid's skirt laps over the base wall</li><li data-mk="4">Hold-down pad under the roof, seen through the translucent PETG</li></ol></figcaption></figure>
+        <figure class="mk"><div class="mk-img"><img src="flow/result-open.jpg" alt="The lid and the base of the case beside the ESP32 board; the base shows the two ribs the board rests on" width="900" height="586" loading="lazy"><button type="button" class="pin" data-mk="1" style="left:17.3%;top:26%" aria-label="1: USB notch in the lid&#x27;s end wall">1</button><button type="button" class="pin" data-mk="2" style="left:20.5%;top:23.1%" aria-label="2: Toothpick holes over the EN and IO0 buttons">2</button><button type="button" class="pin" data-mk="2" style="left:21.3%;top:31.4%" aria-label="2: Toothpick holes over the EN and IO0 buttons">2</button><button type="button" class="pin" data-mk="3" style="left:35%;top:21.5%" aria-label="3: Hold-down pad: stops 0.3 mm above the module, so the board can&#x27;t rattle">3</button><button type="button" class="pin" data-mk="4" style="left:30%;top:32.5%" aria-label="4: Pocket in the lid that the base&#x27;s lip slides into">4</button><button type="button" class="pin" data-mk="5" style="left:67.5%;top:21%" aria-label="5: Snap bumps, four, 0.3 mm proud on the base&#x27;s lip: they hold the lid">5</button><button type="button" class="pin" data-mk="5" style="left:79.5%;top:21.9%" aria-label="5: Snap bumps, four, 0.3 mm proud on the base&#x27;s lip: they hold the lid">5</button><button type="button" class="pin" data-mk="5" style="left:69%;top:40%" aria-label="5: Snap bumps, four, 0.3 mm proud on the base&#x27;s lip: they hold the lid">5</button><button type="button" class="pin" data-mk="5" style="left:84.5%;top:41.1%" aria-label="5: Snap bumps, four, 0.3 mm proud on the base&#x27;s lip: they hold the lid">5</button><button type="button" class="pin" data-mk="6" style="left:75%;top:28%" aria-label="6: Ribs that carry the board&#x27;s bare back and keep the pin tips off the floor">6</button><button type="button" class="pin" data-mk="6" style="left:76.5%;top:37%" aria-label="6: Ribs that carry the board&#x27;s bare back and keep the pin tips off the floor">6</button><button type="button" class="pin" data-mk="7" style="left:30%;top:74.5%" aria-label="7: Long pins on the back of the board: they hang between the ribs">7</button><button type="button" class="zoom" data-full="flow/result-open.jpg" aria-label="Enlarge: the case open beside the board">Enlarge</button></div>
+          <figcaption>Open, beside its board: the lid on the left, the base on the right.<ol class="mk-list"><li data-mk="1">USB notch in the lid's end wall</li><li data-mk="2">Toothpick holes over the EN and IO0 buttons</li><li data-mk="3">Hold-down pad: stops 0.3 mm above the module, so the board can't rattle</li><li data-mk="4">Pocket in the lid that the base's lip slides into</li><li data-mk="5">Snap bumps, four, 0.3 mm proud on the base's lip: they hold the lid</li><li data-mk="6">Ribs that carry the board's bare back and keep the pin tips off the floor</li><li data-mk="7">Long pins on the back of the board: they hang between the ribs</li></ol></figcaption></figure>
+      </div>
+      <h3>The same flow, another part</h3>
+      <p>The flow isn't tied to this case. On the same day it produced a clip-in cover for the access hole at the
+        foot of a tiled bath panel: modelled from ruler photos on the hub, and sliced for the H2C in white ABS. Four hairpin spring clips on the back press on the cut tile edges, and
+        an arch in the bottom edge clears the floor cap behind it.</p>
+      <div class="fl-results">
+        <figure class="mk"><div class="mk-img"><img src="flow/result-cover.jpg" alt="The white printed cover in place over the hole at the foot of a tiled wall, the arch over the floor cap" width="900" height="530" loading="lazy"><button type="button" class="pin" data-mk="1" style="left:47%;top:57.5%" aria-label="1: Arch: lets the floor cleanout cap&#x27;s front edge through">1</button><button type="button" class="pin" data-mk="2" style="left:36%;top:28%" aria-label="2: The plate overlaps the tile face above and beside the hole">2</button><button type="button" class="pin" data-mk="3" style="left:73%;top:63%" aria-label="3: Bottom edge stands on the floor tile">3</button><button type="button" class="zoom" data-full="flow/result-cover.jpg" aria-label="Enlarge: the cover in place">Enlarge</button></div>
+          <figcaption>In place. The arch lets the cleanout cap's edge through.<ol class="mk-list"><li data-mk="1">Arch: lets the floor cleanout cap's front edge through</li><li data-mk="2">The plate overlaps the tile face above and beside the hole</li><li data-mk="3">Bottom edge stands on the floor tile</li></ol></figcaption></figure>
+        <figure class="mk"><div class="mk-img"><img src="flow/result-clips.jpg" alt="Two of the hairpin spring clips standing up from the back of the white cover" width="480" height="420" loading="lazy"><button type="button" class="pin" data-mk="1" style="left:47.5%;top:27%" aria-label="1: Hairpin bend: the clip flexes here">1</button><button type="button" class="pin" data-mk="2" style="left:52%;top:60%" aria-label="2: Outer leg: presses outwards on the cut tile edge">2</button><button type="button" class="pin" data-mk="3" style="left:40%;top:80%" aria-label="3: The clip grows out of the plate&#x27;s back: printed standing up, face on the bed">3</button><button type="button" class="zoom" data-full="flow/result-clips.jpg" aria-label="Enlarge: the spring clips">Enlarge</button></div>
+          <figcaption>Two of the four hairpin clips on the back.<ol class="mk-list"><li data-mk="1">Hairpin bend: the clip flexes here</li><li data-mk="2">Outer leg: presses outwards on the cut tile edge</li><li data-mk="3">The clip grows out of the plate's back: printed standing up, face on the bed</li></ol></figcaption></figure>
+      </div>
+      <dl class="fl-facts">
+        <div><dt>First case, slicer estimate</dt><dd><span class="v">42</span> <span class="u">min</span>, <span class="v">13.7</span> <span class="u">g</span>, <span class="v">81</span> <span class="u">layers</span></dd></div>
+        <div><dt>Cover plate</dt><dd><span class="v">170</span> <span class="u">mm</span> by <span class="v">98</span> <span class="u">mm</span> by <span class="v">3</span> <span class="u">mm</span></dd></div>
+        <div><dt>Cover printer</dt><dd>Bambu Lab H2C, Bambu ABS</dd></div>
+        <div><dt>Cover, slicer estimate</dt><dd><span class="v">1</span> <span class="u">h</span> <span class="v">35</span> <span class="u">min</span>, <span class="v">37.7</span> <span class="u">g</span></dd></div>
+      </dl>
+    </div>
+
+    <div class="fl-nav">
+      <button type="button" class="btn small" id="fl-prev">Previous stage</button>
+      <span class="fl-count" id="fl-count" aria-live="polite">Stage 1 of 6</span>
+      <button type="button" class="btn small" id="fl-next">Next stage</button>
+    </div>
   </div>
-  <div>
-    <h3>Every revision stays</h3>
-    <p>A revision is a commit, and its address never changes and never expires: a link pasted into a chat shows the
-      same geometry a year later. Put two revisions side by side to see what a note changed.</p>
+  <dialog class="fl-dialog" id="fl-dialog" aria-label="Photo">
+    <form method="dialog"><button class="btn small" type="submit">Close</button></form>
+    <img id="fl-dialog-img" src="flow/photo-front.jpg" alt="" width="480" height="726">
+  </dialog>
+</section>
+
+<section class="hubproj" id="hub" aria-labelledby="hub-h">
+  <h2 id="hub-h">A real project from a hub</h2>
+  <p class="sec-lead">An ESP32 DevKit case an agent modelled and built on a self-hosted hub. Everything below is that
+    build's own output, copied here as static files: meshes, the hub's renders, its numbers, log, diff and code.</p>
+  <div class="hp" id="hp">
+    <div class="hp-head">
+      <div class="hp-title">
+        <b id="hp-title">Thin pin-covering case for a 38-pin ESP32 DevKit</b>
+        <span class="hp-id">project <code>esp32-devkit-case</code></span>
+      </div>
+      <div class="hp-revs" role="group" aria-label="Revision" id="hp-revs"></div>
+    </div>
+    <div class="hp-body">
+      <div class="stage hp-stage">
+        <canvas id="hp-canvas" role="img" aria-label="3D view of the hub's mesh for the selected revision. Drag to turn, scroll or pinch to zoom."></canvas>
+        <p class="stage-hint">Drag to turn, scroll or pinch to zoom</p>
+        <p class="stage-fallback" hidden>The 3D view needs WebGL. The hub's own renders are under Hub renders.</p>
+        <noscript><img class="hp-noscript" src="hub/rev2/hub-iso.png" alt="The hub's render of the ESP32 DevKit case, revision 2" width="900" height="600"></noscript>
+        <div class="viewbtns">
+          <button type="button" data-hview="left" aria-label="Turn left">&#x21B6;</button>
+          <button type="button" data-hview="right" aria-label="Turn right">&#x21B7;</button>
+          <button type="button" data-hview="in" aria-label="Zoom in">+</button>
+          <button type="button" data-hview="out" aria-label="Zoom out">&#x2212;</button>
+          <button type="button" data-hview="reset">Fit</button>
+        </div>
+      </div>
+      <div class="ctrls hp-ctrls">
+        <fieldset>
+          <legend>View</legend>
+          <div class="seg" role="group" aria-label="View" id="hp-views">
+            <button type="button" data-v="assembled" aria-pressed="true">Assembled</button>
+            <button type="button" data-v="inside" aria-pressed="false">Inside</button>
+            <button type="button" data-v="print" aria-pressed="false">Print plate</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Parts</legend>
+          <div class="chips" id="hp-parts"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Section</legend>
+          <label class="check"><input type="checkbox" id="hp-cut"> Cut across the case</label>
+          <label class="range"><span>Cut position</span><input type="range" id="hp-cutx" min="-17" max="17" value="0" step="0.5" disabled><output for="hp-cutx" id="hp-cutx-o"><span class="v">0</span> <span class="u">mm</span></output></label>
+        </fieldset>
+        <fieldset>
+          <legend>The hub's numbers</legend>
+          <div id="hp-metrics"></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="hp-tabs">
+      <div class="tabstrip" role="tablist" aria-label="Build details">
+        <button type="button" role="tab" id="hpt-renders" aria-controls="hpp-renders" aria-selected="true">Hub renders</button>
+        <button type="button" role="tab" id="hpt-diff" aria-controls="hpp-diff" aria-selected="false">What changed</button>
+        <button type="button" role="tab" id="hpt-log" aria-controls="hpp-log" aria-selected="false">Build log</button>
+        <button type="button" role="tab" id="hpt-code" aria-controls="hpp-code" aria-selected="false">Code</button>
+        <button type="button" role="tab" id="hpt-files" aria-controls="hpp-files" aria-selected="false">Files</button>
+      </div>
+      <div class="hp-panel" role="tabpanel" id="hpp-renders" aria-labelledby="hpt-renders">
+        <p class="hp-lead">The hub draws these itself from what each build stores. Drag the handle to compare the two
+          revisions.</p>
+        <div class="compare" id="hp-compare">
+          <img src="hub/rev1/hub-iso.png" alt="Revision 1, the block preview, as the hub draws it" width="900" height="600">
+          <div class="compare-top"><img src="hub/rev2/hub-iso.png" alt="Revision 2, the case, as the hub draws it" width="900" height="600"></div>
+          <span class="compare-tag l">1 Block preview</span><span class="compare-tag r">2 Case</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare the revisions: left shows revision 1, right revision 2" id="hp-compare-r">
+        </div>
+        <details>
+          <summary>Six views and the print plate of the selected revision</summary>
+          <img class="hp-sheet" id="hp-sheet" src="hub/rev2/hub-views.png" alt="Six views of the selected revision, drawn by the hub" width="1808" height="842" loading="lazy">
+          <img class="hp-sheet" id="hp-plate" src="hub/rev2/hub-print.png" alt="The print plate of the selected revision, drawn by the hub" width="900" height="600" loading="lazy">
+        </details>
+      </div>
+      <div class="hp-panel" role="tabpanel" id="hpp-diff" aria-labelledby="hpt-diff" hidden>
+        <p class="hp-lead">What <code>hammerola diff</code> reports between the two revisions, in geometry and in code.</p>
+        <div id="hp-diff" class="hp-loading">Loading</div>
+      </div>
+      <div class="hp-panel" role="tabpanel" id="hpp-log" aria-labelledby="hpt-log" hidden>
+        <p class="hp-lead" id="hp-log-lead">The build log of the selected revision.</p>
+        <pre class="hp-pre" id="hp-log" tabindex="0">Loading</pre>
+      </div>
+      <div class="hp-panel" role="tabpanel" id="hpp-code" aria-labelledby="hpt-code" hidden>
+        <p class="hp-lead">The model is Python: <code>model.py</code> of revision 2, as the agent wrote it. Each value says
+          whether it was measured, derived or estimated, and where from.</p>
+        <pre class="hp-pre code" id="hp-code" tabindex="0">Loading</pre>
+      </div>
+      <div class="hp-panel" role="tabpanel" id="hpp-files" aria-labelledby="hpt-files" hidden>
+        <p class="hp-lead">The printables of revision 2, as the hub exported them.</p>
+        <ul class="hp-files" id="hp-files"></ul>
+      </div>
+    </div>
   </div>
-  <div>
-    <h3>Shared on your terms</h3>
-    <p>Accounts with a role on each project: read, or write. A project stays closed until its guest view is turned
-      on; the STEP, STL and 3MF leave only with an account's token or a link made with the files included.</p>
+</section>
+
+<section class="features" id="features" aria-labelledby="feat-h">
+  <div class="sec-head">
+    <h2 id="feat-h">What the hub does</h2>
+    <button type="button" class="fold-all" aria-pressed="false">Expand all</button>
   </div>
-  <div>
-    <h3>Publishing is <code>git push</code></h3>
-    <p>The hub computes the geometry itself, checks it, exports it and serves it — and only then lets the push in.
-      A build that fails refuses the push, with its log in the output.</p>
+  <div class="cards">
+    <article id="viewer" data-moments="31,39,46">
+      <h3>The part in the browser</h3>
+      <p>Each part in its own colour, a section through anything, measurements, and STEP, STL or 3MF downloads.</p>
+      <details>
+        <summary>Joints and the kernel</summary>
+        <p>Parts can be dragged aside, a lid swung and a drawer slid along the joints the model declares. No CAD
+          application is needed anywhere: the model is Python, and the kernel that computes it runs in the hub.</p>
+      </details>
+    </article>
+    <article id="board" data-moments="67,86,90,96">
+      <h3>The board beside it</h3>
+      <p>A KiCad schematic, its board and the board's 3D model, linked. A part picked in one is picked in the
+        others.</p>
+      <details>
+        <summary>Datasheets, BOM and Gerbers</summary>
+        <p>Each part's datasheet is a click away. The BOM doubles as an assembly helper, and the Gerbers come as one
+          zip, ready for the fab.</p>
+      </details>
+    </article>
+    <article id="notes" data-moments="101">
+      <h3>Notes to the agent</h3>
+      <p>Click a spot on the model or the board and leave a note. It is pinned there, with the camera angle it was
+        written from.</p>
+    </article>
+    <article id="revisions" data-moments="137">
+      <h3>Every revision stays</h3>
+      <p>A revision is a commit. Its address never changes and never expires.</p>
+      <details>
+        <summary>Links and comparisons</summary>
+        <p>A link pasted into a chat shows the same geometry a year later. Put two revisions side by side to see what
+          a note changed.</p>
+      </details>
+    </article>
+    <article id="access" data-moments="147">
+      <h3>Shared on your terms</h3>
+      <p>Each account has a role on each project, read or write. A project stays closed until its guest view is
+        turned on.</p>
+      <details>
+        <summary>Who can download files</summary>
+        <p>STEP, STL and 3MF files leave only with an account's token, or through a link made with the files
+          included.</p>
+      </details>
+    </article>
   </div>
 </section>
 
 </main>
 
-<footer>
-  <a href="https://github.com/hammerola/hammerola">github.com/hammerola/hammerola</a> · the name is from “pianola”, a
-  mechanism that plays itself
+<footer class="foot">
+  <p><a href="https://github.com/hammerola/hammerola">github.com/hammerola/hammerola</a></p>
+  <p>The name comes from pianola, a mechanism that plays itself.</p>
 </footer>
+
+<script src="js/site.js"></script>
+<script src="js/viewer.js"></script>
+<script src="js/hub.js"></script>
+<script src="js/flow.js"></script>
 
 </body>
 </html>

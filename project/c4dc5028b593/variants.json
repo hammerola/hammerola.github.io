@@ -1,0 +1,9 @@
+{
+ "default": "main",
+ "variants": [
+  {
+   "name": "main",
+   "label": "main"
+  }
+ ]
+}

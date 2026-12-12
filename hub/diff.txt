@@ -1,0 +1,26 @@
+22f6decda61b: 9fc08193f530 -> 4c07aba66cf3
+  9fc08193f5305c76df1626a173ed2d1c0cc527dc
+  4c07aba66cf3b44528a0d55e72d8f6f872b3aeed
+
+geometry:
+  base: new part, 7.86 cm3, 33.00x58.80x14.80 mm, first layer 1932.7 mm2, overhang 3.6 mm2, 56 faces, 144 edges, 1 solid, 2580 triangles, watertight
+  case: gone (was 31.89 cm3, 33.00x58.80x16.50 mm, first layer 1932.7 mm2, overhang 0.0 mm2, 10 faces, 24 edges, 1 solid, 524 triangles, watertight)
+  lid: new part, 2.65 cm3, 33.00x58.80x3.70 mm, first layer 1877.4 mm2, overhang 0.0 mm2, 36 faces, 102 edges, 1 solid, 2628 triangles, watertight
+  assembly: plate 33.00x58.80x16.50 mm -> 74.00x58.80x14.80 mm, volume 31.89 -> 10.51 cm3 (-67.0%)
+  base|board: now share 0.000 mm3
+  board|lid: now share 0.000 mm3
+
+code:
+  diff --git a/model.py b/model.py
+  index 0263982..6fd42e8 100644
+  --- a/model.py
+  +++ b/model.py
+  @@ -25,7 +25,7 @@ import checklib
+   
+   # True: the block preview (the first revision): the case as one box of its overall
+   # size round the board. False: the real case.
+  -BLOCK_PREVIEW = True
+  +BLOCK_PREVIEW = False
+   
+   # --------------------------------------------------------------------------
+   # The board (a mock: what the case is drawn round)

@@ -1,0 +1,307 @@
+"""Thin pin-covering case for a 38-pin ESP32 DevKit (ESP-WROOM-32, CP2102, micro-USB).
+
+What it is: a closed two-part box, at most 17 mm thick so it slides into the gap beside the
+wall where the board lives (ref/space-gap-photo.jpg). The board lies component side up with
+its long header pins pointing down into the BASE; two ribs carry the board's bare back, so the
+pin tips hang 0.5 mm above the floor. The LID overlaps the base wall (lap joint: the inner half
+of the base wall rises into a pocket in the lid) and is held by four small bumps on that lip.
+The lid roof stops 0.4 mm above the ESP32 module, so the board cannot rattle. The micro-USB
+plug passes through a slot in the -Y end, open through the lid roof because the plug's
+overmould is taller than the case is deep above the board; with the cable in, the board sits
+against that end. Two holes over RST and BOOT let a toothpick press them and give the
+plungers room. Both big faces are flat, for tape.
+
+Frames: z up, millimetres. Origin at the centre of the base's underside. The USB end of
+the board is at -Y. Both printables are modelled in their print orientation: the base
+floor down, the lid roof down (LID_SEATED turns it over onto the base).
+
+Printed on the lab X1C in PETG, no supports, no screws, nothing done after printing.
+"""
+from pathlib import Path
+
+import cadquery as cq
+
+import checklib
+
+# True: the block preview (the first revision): the case as one box of its overall
+# size round the board. False: the real case.
+BLOCK_PREVIEW = False
+
+# --------------------------------------------------------------------------
+# The board (a mock: what the case is drawn round)
+# --------------------------------------------------------------------------
+BOARD_W = checklib.measured(28.2, "ref/measurements.md#board")
+BOARD_L = checklib.measured(54.0, "ref/measurements.md#board")
+BOARD_T = checklib.estimated(1.6, "standard FR-4; a caliper over the laminate settles it")
+PITCH = checklib.derived(2.54, "0.1 in header pitch")
+ROW_X = checklib.derived(25.4 / 2, "rows 10 pitches apart, photo 25.5 mm: ref/measurements.md#board")
+HEADER_H = checklib.derived(2.5, "standard 2.54 mm male header plastic height")
+PIN_BELOW = checklib.estimated(6.0, "pin length below the header plastic, standard 11.5 mm header; a ruler settles it")
+PIN_STUB = checklib.estimated(2.0, "pin end plus solder above the board's top; a ruler settles it")
+PIN_SQ = checklib.derived(0.64, "standard square header pin")
+MODULE_W = checklib.derived(18.0, "ESP32-WROOM-32 datasheet")
+MODULE_L = checklib.derived(25.5, "ESP32-WROOM-32 datasheet")
+MODULE_H = checklib.derived(3.1, "ESP32-WROOM-32 datasheet, module thickness")
+USB_W = checklib.estimated(7.5, "micro-USB B receptacle width, standard part")
+USB_D = checklib.estimated(5.0, "receptacle depth along the board")
+USB_H = checklib.estimated(2.9, "micro-USB receptacle height above the board")
+USB_OVERHANG = checklib.estimated(1.5, "receptacle front past the board edge, off the photos")
+USB_CZ = checklib.derived(USB_H / 2, "receptacle centre height above the board top")
+BTN_X = checklib.measured(7.7, "ref/measurements.md#board")
+BTN_Y = checklib.measured(2.0, "ref/measurements.md#board")
+BTN_W = checklib.estimated(3.0, "SMD tactile switch body across, off the photo")
+BTN_L = checklib.estimated(6.0, "SMD tactile switch body along, from ~0.2 mm in from the USB edge, off the photo")
+BTN_H = checklib.estimated(2.5, "switch body height; its plunger may stand higher and gets a roof hole")
+USB_PAD_KEEPOUT = checklib.estimated(7.0, "USB socket holes on the back reach ~6 mm from the USB edge, off the back photo")
+
+# --------------------------------------------------------------------------
+# The space and the case
+# --------------------------------------------------------------------------
+SPACE_T = checklib.measured(17.0, "ref/measurements.md#space")
+WALL = checklib.estimated(2.0, "side wall for a 0.4 nozzle: lip 1.0 + fit + lid skin 0.85; width is free")
+FLOOR = checklib.estimated(1.2, "6 layers at 0.2: thin because the thickness is capped at 17 mm")
+ROOF = checklib.estimated(1.2, "6 layers at 0.2: thin because the thickness is capped at 17 mm")
+GAP = checklib.estimated(0.4, "board to wall per side: covers the photo's +-0.5 with print shrinkage")
+END_SLACK = checklib.estimated(0.8, "free length at the far end so the board drops in; the photo reads up to 54.2")
+CORNER_R = checklib.estimated(3.0, "outer vertical corner radius, looks")
+INNER_R = checklib.estimated(0.3, "cavity corner radius: under GAP, so the board's square corners clear it at the USB wall")
+PIN_TIP_GAP = checklib.estimated(0.5, "pin tips above the floor")
+TOP_GAP = checklib.estimated(0.4, "module top to the lid roof: the roof is the hold-down")
+LIP_T = checklib.derived(WALL / 2, "inner half of the base wall forms the lip")
+LIP_H = checklib.estimated(2.0, "lip height: locates the lid and stays under the roof")
+FIT = checklib.estimated(0.15, "lap-joint clearance per side; PETG wants +0.1 over PLA")
+BUMP = checklib.estimated(0.3, "snap bump height on the lip; net interference BUMP - FIT")
+BUMP_L = checklib.estimated(6.0, "snap bump length")
+RIB_W = checklib.estimated(1.6, "support rib width, 4 perimeters")
+RIB_X = checklib.estimated(7.0, "support ribs at +-7 mm: clear of the header plastic (from 11.4) and the USB holes")
+PLUG_W = checklib.estimated(12.0, "micro-USB plug overmould width, largest common; the opening lets it reach the receptacle")
+PLUG_H = checklib.estimated(8.5, "micro-USB plug overmould height, largest common")
+BTN_HOLE = checklib.estimated(3.5, "toothpick hole over RST / BOOT, covers the photo's +-0.5")
+PRINT_GAP = checklib.estimated(8.0, "space between the parts on the bed")
+BED = checklib.derived(256.0, "Bambu X1C bed 256 x 256 mm")
+BASE_OVERHANG_MM2 = checklib.estimated(10.0, "budget: the undersides of the four snap bumps")
+LID_OVERHANG_MM2 = checklib.estimated(1.0, "budget: the lid has no downward face off the bed")
+
+# Derived layout (z from the base's underside)
+WI = checklib.derived(BOARD_W + 2 * GAP, "board + gap each side")
+LI = checklib.derived(BOARD_L + END_SLACK, "board, its USB edge flush with the USB wall, + slack")
+WO = checklib.derived(WI + 2 * WALL, "inner + walls")
+LO = checklib.derived(LI + 2 * WALL, "inner + walls")
+PCB_Z = checklib.derived(FLOOR + HEADER_H + PIN_BELOW + PIN_TIP_GAP, "board underside: floor + header + pins + gap")
+PCB_TOP = checklib.derived(PCB_Z + BOARD_T, "board top")
+TALLEST = checklib.derived(max(MODULE_H, USB_H, BTN_H, PIN_STUB), "tallest part above the board")
+CEIL = checklib.derived(PCB_TOP + TALLEST + TOP_GAP, "lid roof underside")
+SPLIT = checklib.derived(PCB_TOP + 1.0, "base wall top, 1 mm above the board top")
+HEIGHT = checklib.derived(CEIL + ROOF, "closed case thickness")
+LID_H = checklib.derived(HEIGHT - SPLIT, "lid height")
+Y_USB = checklib.derived(-LI / 2, "inner face of the USB end wall; the board's USB edge sits here")
+
+LID_SEATED = cq.Location(cq.Vector(0, 0, HEIGHT), cq.Vector(1, 0, 0), 180)
+MIN_STL_BYTES = 1024
+
+
+def rrect(w, l, h, r, z0=0.0):
+    b = cq.Workplane("XY").box(w, l, h, centered=(True, True, False)).translate((0, 0, z0))
+    return b.edges("|Z").fillet(r) if r > 0.05 else b
+
+
+def box(x0, x1, y0, y1, z0, z1):
+    x0, x1 = min(x0, x1), max(x0, x1)
+    y0, y1 = min(y0, y1), max(y0, y1)
+    return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
+
+
+# --------------------------------------------------------------------------
+# Board mock, placed as assembled (USB edge against the USB wall)
+# --------------------------------------------------------------------------
+def build_board():
+    y0, y1 = Y_USB, Y_USB + BOARD_L
+    pcb = box(-BOARD_W / 2, BOARD_W / 2, y0, y1, PCB_Z, PCB_TOP)
+    module = box(-MODULE_W / 2, MODULE_W / 2, y1 - MODULE_L, y1, PCB_TOP, PCB_TOP + MODULE_H)
+    usb = box(-USB_W / 2, USB_W / 2, y0 - USB_OVERHANG, y0 - USB_OVERHANG + USB_D, PCB_TOP, PCB_TOP + USB_H)
+    b = pcb.union(module).union(usb)
+    for sx in (-1, 1):
+        # switch body runs inward from the USB edge; its plunger is BTN_Y in
+        b = b.union(box(sx * BTN_X - BTN_W / 2, sx * BTN_X + BTN_W / 2, y0 + 0.2,
+                        y0 + 0.2 + BTN_L, PCB_TOP, PCB_TOP + BTN_H))
+        # header plastic under the board, pins below it, solder stubs on top (rows as envelopes)
+        b = b.union(box(sx * ROW_X - PITCH / 2, sx * ROW_X + PITCH / 2, y0, y1, PCB_Z - HEADER_H, PCB_Z))
+        b = b.union(box(sx * ROW_X - PIN_SQ / 2, sx * ROW_X + PIN_SQ / 2, y0 + 0.95, y1 - 0.95,
+                        PCB_Z - HEADER_H - PIN_BELOW, PCB_Z - HEADER_H))
+        b = b.union(box(sx * ROW_X - PIN_SQ / 2, sx * ROW_X + PIN_SQ / 2, y0 + 0.95, y1 - 0.95,
+                        PCB_TOP, PCB_TOP + PIN_STUB))
+    return b
+
+
+# --------------------------------------------------------------------------
+# The case
+# --------------------------------------------------------------------------
+def plug_opening():
+    # from under the overmould up and out through the lid roof: the overmould stands
+    # taller above the socket than the case does
+    z0 = PCB_TOP + USB_CZ - PLUG_H / 2
+    z1 = HEIGHT + 1.0
+    return (cq.Workplane("XY").box(PLUG_W, WALL + 2.0, z1 - z0)
+            .edges("|Y and <Z").fillet(1.5)
+            .translate((0, -LO / 2 + WALL / 2, (z0 + z1) / 2)))
+
+
+def build_base():
+    b = rrect(WO, LO, SPLIT, CORNER_R).cut(rrect(WI, LI, SPLIT, INNER_R, FLOOR))
+    lip = rrect(WI + 2 * LIP_T, LI + 2 * LIP_T, LIP_H, INNER_R + LIP_T, SPLIT).cut(
+        rrect(WI, LI, LIP_H + 0.02, INNER_R, SPLIT - 0.01))
+    b = b.union(lip)
+    for sx in (-1, 1):
+        for y in (-LI / 4, LI / 4):
+            # a rounded ridge: circle of radius 2*BUMP whose crown stands BUMP proud of the lip
+            bump = (cq.Workplane("XZ").circle(2 * BUMP).extrude(BUMP_L / 2, both=True)
+                    .translate((sx * (WI / 2 + LIP_T - BUMP), y, SPLIT + LIP_H / 2)))
+            keep = box(sx * (WI / 2 + LIP_T - 0.01), sx * (WI / 2 + LIP_T + BUMP + 0.01), -LO, LO, 0, HEIGHT)
+            b = b.union(bump.intersect(keep))
+        rib = box(sx * RIB_X - RIB_W / 2, sx * RIB_X + RIB_W / 2, Y_USB + USB_PAD_KEEPOUT,
+                  Y_USB + BOARD_L - 1.0, FLOOR - 0.01, PCB_Z)
+        b = b.union(rib)
+    return b.cut(plug_opening())
+
+
+def build_lid_assembled():
+    l = rrect(WO, LO, LID_H, CORNER_R, SPLIT)
+    l = l.cut(rrect(WI, LI, CEIL - SPLIT, INNER_R, SPLIT - 0.01))
+    l = l.cut(rrect(WI + 2 * (LIP_T + FIT), LI + 2 * (LIP_T + FIT), LIP_H + 0.3,
+                    INNER_R + LIP_T + FIT, SPLIT - 0.01))
+    for sx in (-1, 1):
+        hole = (cq.Workplane("XY").circle(BTN_HOLE / 2).extrude(ROOF + 2)
+                .translate((sx * BTN_X, Y_USB + BTN_Y, CEIL - 1)))
+        l = l.cut(hole)
+    return l.cut(plug_opening())
+
+
+def build_lid():
+    # print orientation: roof on the bed (LID_SEATED is its inverse)
+    return build_lid_assembled().rotate((0, 0, 0), (1, 0, 0), 180).translate((0, 0, HEIGHT))
+
+
+def build_block():
+    return rrect(WO, LO, HEIGHT, CORNER_R)
+
+
+# --------------------------------------------------------------------------
+# The contract
+# --------------------------------------------------------------------------
+def parts():
+    board = {"shape": build_board(), "kind": "mock",
+             "note": "38-pin ESP32 DevKit (WROOM-32, CP2102), 28.2 x 54.0 mm; drawn as envelopes for fit"}
+    if BLOCK_PREVIEW:
+        return {"case": {"shape": build_block(), "kind": "printable",
+                         "note": "block preview: the case's overall size round the board"},
+                "board": board}
+    return {
+        "base": {"shape": build_base(), "kind": "printable",
+                 "note": "floor down; board goes in pins first, USB end to the notch"},
+        "lid": {"shape": build_lid(), "kind": "printable",
+                "note": "roof down; presses on over the base lip, four bumps hold it; its roof holds the board down"},
+        "board": board,
+    }
+
+
+def views():
+    if BLOCK_PREVIEW:
+        return [{"id": "assembled", "name": "assembled",
+                 "parts": [{"part": "case", "alpha": 0.35}, "board"]},
+                {"id": "print", "name": "as printed", "bed": (BED, BED), "parts": ["case"]}]
+    return [
+        {"id": "assembled", "name": "assembled",
+         "parts": ["base", {"part": "lid", "at": LID_SEATED}, "board"],
+         "interference_ok": [("base", "lid", "snap bumps on the base lip press into the lid skin")]},
+        {"id": "inside", "name": "board in the base", "parts": ["base", "board"]},
+        {"id": "print", "name": "as printed", "bed": (BED, BED),
+         "parts": [{"part": "base", "at": cq.Location((-(WO / 2 + PRINT_GAP / 2), 0, 0))},
+                   {"part": "lid", "at": cq.Location((WO / 2 + PRINT_GAP / 2, 0, 0))}]},
+    ]
+
+
+def checks(out_dir):
+    problems = []
+    board = build_board()
+    bb = board.val().BoundingBox()
+
+    if BLOCK_PREVIEW:
+        with checklib.section("block holds the board"):
+            blk = build_block().val().BoundingBox()
+            assert bb.xlen <= blk.xlen and bb.ylen <= blk.ylen and bb.zmax <= blk.zmax, \
+                "the board pokes out of the block"
+            assert blk.xlen <= BED and blk.ylen <= BED, "the block is bigger than the X1C bed"
+        return problems
+
+    base = build_base()
+    lid_print = build_lid()
+    lid = build_lid_assembled()
+
+    with checklib.section("solids survived"):
+        assert not checklib.is_empty(base), "the base came back empty"
+        assert not checklib.is_empty(lid_print), "the lid came back empty"
+
+    with checklib.section("the board fits"):
+        # room read off the solids: the base cavity's inner wire at mid-height of the wall
+        solid = checklib.material_at(base)
+        z = PCB_Z + BOARD_T / 2
+        for x, y, what in ((bb.xmin - 0.05, 0, "-X wall"), (bb.xmax + 0.05, 0, "+X wall"),
+                           (0, bb.ymax + 0.05, "far end wall")):
+            assert not solid(x, y, z), f"the base has material just outside the board at the {what}"
+        assert bb.zmin >= FLOOR + 0.3, f"pin tips at z={bb.zmin:.2f} reach the floor (top {FLOOR})"
+        solid_lid = checklib.material_at(lid)
+        assert not solid_lid(0, Y_USB + BOARD_L - 2, PCB_TOP + MODULE_H + 0.1), "the lid touches the module"
+        problems += checklib.pairwise_interference([board, base], ["board", "base"])
+        problems += checklib.pairwise_interference([board, lid], ["board", "lid"])
+
+    with checklib.section("board is carried"):
+        # rib tops at the board underside: material just under, none just over
+        solid = checklib.material_at(base)
+        assert solid(RIB_X, 0, PCB_Z - 0.1) and solid(-RIB_X, 0, PCB_Z - 0.1), "ribs do not reach the board"
+        # the roof stops TOP_GAP above the module, read off the lid
+        mod_y = Y_USB + BOARD_L - MODULE_L / 2
+        top = PCB_TOP + MODULE_H
+        assert not solid_lid(0, mod_y, top + TOP_GAP - 0.05), "the lid roof presses into the module"
+        assert solid_lid(0, mod_y, top + TOP_GAP + 0.05), "the lid roof does not come down to the module"
+        # the switch plungers sit under holes
+        for sx in (-1, 1):
+            assert not solid_lid(sx * BTN_X, Y_USB + BTN_Y, CEIL + ROOF / 2), "no hole over a switch plunger"
+
+    with checklib.section("fits the 17 mm gap"):
+        # thickness read off the assembled solids, against the space the user gave
+        zb = base.val().BoundingBox()
+        zl = lid.val().BoundingBox()
+        thick = max(zb.zmax, zl.zmax) - min(zb.zmin, zl.zmin)
+        assert thick <= SPACE_T, f"the case is {thick:.2f} mm thick, the gap {SPACE_T} mm"
+
+    with checklib.section("the plug reaches the receptacle"):
+        # the opening must pass the overmould right up to the receptacle face
+        solid = checklib.material_at(base)
+        zc = PCB_TOP + USB_CZ
+        hw, hh = PLUG_W / 2, PLUG_H / 2
+        probes = [(-hw + 0.3, 0), (hw - 0.3, 0), (0, -hh + 0.3), (0, hh - 0.3),
+                  *[(sx * (hw - 0.8), sz * (hh - 0.8)) for sx in (-1, 1) for sz in (-1, 1)]]
+        for dx, dz in probes:
+            assert not solid(dx, -LO / 2 + WALL / 2, zc + dz), "base wall blocks the plug overmould"
+            assert not solid_lid(dx, -LO / 2 + WALL / 2, zc + dz), "lid wall blocks the plug overmould"
+
+    with checklib.section("lid fit"):
+        # lap joint: the lid pocket is wider than the lip by FIT each side, read off the solids
+        solid = checklib.material_at(base)
+        x_lip_out = WI / 2 + LIP_T
+        assert solid(x_lip_out - 0.05, 0, SPLIT + LIP_H / 2), "no lip on the base"
+        assert not solid_lid(x_lip_out + FIT - 0.05, 0, SPLIT + LIP_H / 2), "the lid pocket is tighter than FIT"
+        assert solid_lid(x_lip_out + FIT + 0.05, 0, SPLIT + LIP_H / 2), "the lid pocket is looser than FIT"
+
+    with checklib.section("printability"):
+        for name, record in parts().items():
+            if record["kind"] != "printable":
+                continue
+            b = record["shape"].val().BoundingBox()
+            assert b.xlen <= BED and b.ylen <= BED, f"{name} is larger than the X1C bed"
+            stl = Path(out_dir) / f"{name}.stl"
+            assert stl.exists() and stl.stat().st_size >= MIN_STL_BYTES, f"{stl.name} is not a printable mesh"
+        problems += checklib.unsupported_area(Path(out_dir) / "base.stl", BASE_OVERHANG_MM2, name="base")
+        problems += checklib.unsupported_area(Path(out_dir) / "lid.stl", LID_OVERHANG_MM2, name="lid")
+
+    return problems

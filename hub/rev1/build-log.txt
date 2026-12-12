@@ -1,0 +1,66 @@
+project esp32-devkit-case (22f6decda61b)
+  model: 0.0s
+estimate: BOARD_T = 1.6 -- standard FR-4; a caliper over the laminate settles it
+estimate: PIN_BELOW = 6.0 -- pin length below the header plastic, standard 11.5 mm header; a ruler settles it
+estimate: PIN_STUB = 2.0 -- pin end plus solder above the board's top; a ruler settles it
+estimate: USB_W = 7.5 -- micro-USB B receptacle width, standard part
+estimate: USB_D = 5.0 -- receptacle depth along the board
+estimate: USB_H = 2.9 -- micro-USB receptacle height above the board
+estimate: USB_OVERHANG = 1.5 -- receptacle front past the board edge, off the photos
+estimate: BTN_W = 3.0 -- SMD tactile switch body across, off the photo
+estimate: BTN_L = 6.0 -- SMD tactile switch body along, from ~0.2 mm in from the USB edge, off the photo
+estimate: BTN_H = 2.5 -- switch body height; its plunger may stand higher and gets a roof hole
+estimate: USB_PAD_KEEPOUT = 7.0 -- USB socket holes on the back reach ~6 mm from the USB edge, off the back photo
+estimate: WALL = 2.0 -- side wall for a 0.4 nozzle: lip 1.0 + fit + lid skin 0.85; width is free
+estimate: FLOOR = 1.2 -- 6 layers at 0.2: thin because the thickness is capped at 17 mm
+estimate: ROOF = 1.2 -- 6 layers at 0.2: thin because the thickness is capped at 17 mm
+estimate: GAP = 0.4 -- board to wall per side: covers the photo's +-0.5 with print shrinkage
+estimate: END_SLACK = 0.8 -- free length at the far end so the board drops in; the photo reads up to 54.2
+estimate: CORNER_R = 3.0 -- outer vertical corner radius, looks
+estimate: INNER_R = 0.3 -- cavity corner radius: under GAP, so the board's square corners clear it at the USB wall
+estimate: PIN_TIP_GAP = 0.5 -- pin tips above the floor
+estimate: TOP_GAP = 0.4 -- module top to the lid roof: the roof is the hold-down
+estimate: LIP_H = 2.0 -- lip height: locates the lid and stays under the roof
+estimate: FIT = 0.15 -- lap-joint clearance per side; PETG wants +0.1 over PLA
+estimate: BUMP = 0.3 -- snap bump height on the lip; net interference BUMP - FIT
+estimate: BUMP_L = 6.0 -- snap bump length
+estimate: RIB_W = 1.6 -- support rib width, 4 perimeters
+estimate: RIB_X = 7.0 -- support ribs at +-7 mm: clear of the header plastic (from 11.4) and the USB holes
+estimate: PLUG_W = 12.0 -- micro-USB plug overmould width, largest common; the opening lets it reach the receptacle
+estimate: PLUG_H = 8.5 -- micro-USB plug overmould height, largest common
+estimate: BTN_HOLE = 3.5 -- toothpick hole over RST / BOOT, covers the photo's +-0.5
+estimate: PRINT_GAP = 8.0 -- space between the parts on the bed
+estimate: BASE_OVERHANG_MM2 = 10.0 -- budget: the undersides of the four snap bumps
+estimate: LID_OVERHANG_MM2 = 1.0 -- budget: the lid has no downward face off the bed
+warning: view 'assembled' draws printable 'case' at alpha 0.35. This is the view the product is judged by, and a part that is printed solid is drawn solid in it -- look through the mocks instead, or take the alpha off once you have seen inside.
+  assembled: 0 pair(s) needed a boolean, 0 declared, 0.0s
+  geometry: 0.3s
+exporting printables:
+  case: valid, volume 31.89 cm3, watertight, one body, 524 triangles
+  printables: 0.7s
+check sections:
+  other 1 sections: 0.0s
+checks: 23 passed
+  checks: 0.3s
+rendering:
+  assembled.stl: 2 parts, 0.04 MB
+  print.stl: 1 parts, 0.03 MB
+  print.3mf: 1 parts, 1 objects, 0.01 MB
+  rendering: 0.0s
+tessellating views:
+  assembled: 2 parts, 0.05 MB, 0.1s
+  print: 1 parts, 0.02 MB, 0.0s
+  tessellation: 0.1s
+drawing previews:
+  case_preview.png: 14 kB, 0.1s
+  assembled_preview.png: 19 kB, 0.2s
+  assembled_card.png: 10 kB
+  print_preview.png: 14 kB, 0.1s
+  print_card.png: 6 kB
+  previews: 0.5s
+metrics: nothing to compare against -- this build was handed no dev metrics.json. This build:
+  case: 31.89 cm3, 33.00x58.80x16.50 mm, first layer 1932.7 mm2, overhang 0.0 mm2
+  assembly: bbox 33.00x58.80x16.50 mm, plate 33.00x58.80x16.50 mm, volume 31.89 cm3
+  checks passed: 23
+  total: 2.1s
+build ok: 22f6decda61b, 15 files
