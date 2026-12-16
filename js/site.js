@@ -1,4 +1,4 @@
-/* hammerola site: theme switch, folds, film chapters, the loop steps. Each feature skips itself if its markup is missing. */
+/* hammerola site: theme switch, hero steps, folds, film chapters, the loop steps. Each feature skips itself if its markup is missing. */
 (function () {
   "use strict";
   var H = (window.hammerola = window.hammerola || {});
@@ -41,6 +41,37 @@
     });
     if (mq.addEventListener) mq.addEventListener("change", function () { if (store("theme") === "auto") apply("auto"); });
     apply(store("theme") || "light");
+  })();
+
+  /* ---------- Hero: the film's three steps in turn, terminal and hub together ----------
+     It moves on by itself unless the reader asked for less motion, and holds while the pointer
+     or the focus is on it; a step button shows that step. */
+  (function () {
+    var hs = $("#hs");
+    if (!hs) return;
+    var btns = $$(".hs-switch button", hs);
+    var groups = [$$(".hs-hub .hs-s", hs), $$(".hs-body .hs-s", hs)];
+    var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var cur = 0, timer = null, hover = false, focus = false;
+    function show(i) {
+      cur = (i + btns.length) % btns.length;
+      groups.forEach(function (g) {
+        g.forEach(function (s, k) { s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", String(k !== cur)); });
+      });
+      btns.forEach(function (b, k) { b.setAttribute("aria-pressed", String(k === cur)); });
+    }
+    // One place decides: the steps turn only while neither the pointer nor the focus is on the block.
+    function sync() {
+      if (still || hover || focus) { clearInterval(timer); timer = null; }
+      else if (!timer) timer = setInterval(function () { show(cur + 1); }, 12000);
+    }
+    btns.forEach(function (b, k) { b.addEventListener("click", function () { show(k); }); });
+    hs.addEventListener("mouseenter", function () { hover = true; sync(); });
+    hs.addEventListener("mouseleave", function () { hover = false; sync(); });
+    hs.addEventListener("focusin", function () { focus = true; sync(); });
+    hs.addEventListener("focusout", function (e) { focus = hs.contains(e.relatedTarget); sync(); });
+    show(0);
+    sync();
   })();
 
   /* ---------- Folds ---------- */

@@ -26,6 +26,10 @@
   `SRC` (по умолчанию `../hammerola/promo/hammerola-promo-v4.mp4`; `promo/` в репозитории хаба не отслеживается).
   Ролик хранится здесь, а не в репозитории с кодом (владелец: «ролик будет хранится в репе сайта, а не в репе с
   кодом»). GitHub не принимает файл больше 100 МБ, а Pages не отдаёт LFS — ролик лежит обычным файлом
+- Шапка (`#hs`, по образцу первой картинки https://microgui.com/): `img/hero/*.webp` — окно хаба из кадров мастера
+  ролика (cabinet 101,8 с, board 81,0 с, revision 146,0 с), текст терминала в `index.html` — строки из
+  `../hammerola/promo/build/term-s1.txt`, `term-s4.txt`, `term-s7.txt`; перемонтировали ролик — переснять и стереть
+  курсор мыши
 - `img/favicon.svg` — копия `static/_v/favicon.svg` из репозитория хаба
 - Счётчик посетителей — Rybbit `rybbit.vvzvlad.xyz`, `site_id 8`: тег `<script … data-site-id="8">` перед `</head>`
 - `tools/phone.html` — рамка 390 px для `make shots`: headless Chrome не открывает окно уже ~500 px

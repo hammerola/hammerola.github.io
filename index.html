@@ -59,12 +59,59 @@
 
 
 <section class="hero" id="top">
-  <h1>See, share and discuss what your agent builds</h1>
-  <p class="lead">Your agent models a part in code, a CadQuery model or a KiCad board, and pushes it. The hub builds
-    it and shows it in a browser, for you and anyone you send the link to.</p>
-  <div class="actions">
-    <a class="btn primary" href="https://github.com/hammerola/hammerola">Source on GitHub</a>
-    <a class="btn" href="#try">Try the viewer</a>
+  <div class="hero-copy">
+    <h1>See, share and discuss what your agent builds</h1>
+    <p class="lead">Your agent models a part in code, a CadQuery model or a KiCad board, and pushes it. The hub builds
+      it and shows it in a browser, for you and anyone you send the link to.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/hammerola/hammerola">Source on GitHub</a>
+      <a class="btn" href="#try">Try the viewer</a>
+    </div>
+  </div>
+  <!-- Three steps from the film: the agent's terminal over the hub that shows what it pushed. -->
+  <div class="hs" id="hs">
+    <div class="hs-hub">
+      <img class="hs-s on" src="img/hero/cabinet.webp" width="1280" height="800" alt="The hub shows the speaker cabinet hanging from its ceiling mount">
+      <img class="hs-s" src="img/hero/board.webp" width="1280" height="800" alt="The hub shows the amplifier board in 3D">
+      <img class="hs-s" src="img/hero/revision.webp" width="1280" height="800" alt="The hub shows the cabinet before and after the notes, side by side: taller, with a bass port">
+    </div>
+    <div class="hs-term">
+      <div class="hs-bar" aria-hidden="true"><i></i><i></i><i></i><span>claude</span></div>
+      <div class="hs-body">
+        <div class="hs-s on">
+          <p class="pr">Make a speaker cabinet for a Dayton Audio RS100-4 driver, hanging from a ceiling mount it can swivel on.</p>
+          <p class="tl"><b>Fetch</b>(daytonaudio.com/product/89/rs100-4)</p>
+          <p class="out">OD 98&nbsp;mm · cutout 77.2&nbsp;mm · depth 51&nbsp;mm</p>
+          <p class="say">Sealed box: 1.77&nbsp;l of air, Qtc 0.72, -3&nbsp;dB near 114&nbsp;Hz.</p>
+          <p class="say">Ceiling plate Ø90&nbsp;mm, one M6 bolt as the swivel axis.</p>
+          <p class="tl"><b>Bash</b>(hammerola build)</p>
+          <p class="out">checks passed: 0 -&gt; 22</p>
+          <p class="say">All 22 checks pass. Committing and publishing.</p>
+        </div>
+        <div class="hs-s">
+          <p class="pr">Now make an amplifier board for it and fit it inside.</p>
+          <p class="say">Picking parts from JLCPCB stock: PAM8302A, USB-C, a 3.5&nbsp;mm jack, an ALPS RK09 pot.</p>
+          <p class="say">Placing and routing a 63&nbsp;x&nbsp;31&nbsp;mm two-layer board, 45&#8209;degree corners only.</p>
+          <p class="tl"><b>Bash</b>(kicad/tools/build.sh)</p>
+          <p class="out">DRC: 0 errors · 0 unrouted</p>
+          <p class="tl"><b>Bash</b>(git push hammerola main)</p>
+          <p class="out">checks passed: 31</p>
+        </div>
+        <div class="hs-s">
+          <p class="pr">Carry on with the speaker.</p>
+          <p class="tl"><b>Bash</b>(hammerola comments)</p>
+          <p class="out">Add a bass port under the driver — make the box taller if it needs room — and round off the front edges.</p>
+          <p class="say">Vented box: a 22&nbsp;mm port under the driver, tuned to 70&nbsp;Hz. It grows from 130 to 185&nbsp;mm for 2.77&nbsp;l of air.</p>
+          <p class="tl"><b>Bash</b>(git push hammerola main)</p>
+          <p class="out">checks passed: 31 -&gt; 36</p>
+        </div>
+      </div>
+    </div>
+    <div class="hs-switch" role="group" aria-label="Show a step">
+      <button type="button" class="chip" aria-pressed="true">Speaker cabinet</button>
+      <button type="button" class="chip" aria-pressed="false">Amplifier board</button>
+      <button type="button" class="chip" aria-pressed="false">After the notes</button>
+    </div>
   </div>
   <dl class="facts">
     <div><dt>Model</dt><dd>CadQuery, in Python</dd></div>

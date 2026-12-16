@@ -124,12 +124,55 @@ h1, h2, h3 { color: var(--text); line-height: 1.2; letter-spacing: -0.01em; }
 .theme button + button { border-left: 1px solid var(--line); }
 .theme button[aria-pressed="true"] { color: var(--text); background: var(--surface-2); font-weight: 600; }
 
-/* Hero */
-.hero { padding: 64px 0 32px; text-align: center; }
-h1 { margin: 0 auto 14px; max-width: 18ch; font-size: clamp(30px, 5vw, 48px); }
-.lead { margin: 0 auto; max-width: 62ch; color: var(--dim); font-size: 18px; }
+/* Hero: the copy beside the agent's terminal over the hub; the facts run under both */
+.hero {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 0 40px; align-items: center;
+  padding: 56px 0 32px;
+}
+.hero .facts { grid-column: 1 / -1; }
+h1 { margin: 0 0 14px; max-width: 18ch; font-size: clamp(30px, 5vw, 48px); }
+.lead { margin: 0; max-width: 62ch; color: var(--dim); font-size: 18px; }
 
-.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+
+/* The hub window, the terminal laid over its lower right corner, the step buttons under them.
+   Every step's image and text sit in one grid cell, so the box keeps the size of the longest one. */
+.hs-hub, .hs-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.hs-hub > *, .hs-body > * { grid-area: 1 / 1; }
+/* Hidden steps stack over the shown one, so visibility takes them out of hit testing, selection and find. */
+.hs-s { opacity: 0; visibility: hidden; transition: opacity 0.5s ease, visibility 0s 0.5s; }
+.hs-s.on { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .hs-s { transition: none; } }
+.hs-hub {
+  width: 94%; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; box-shadow: var(--shadow);
+}
+.hs-hub img { display: block; width: 100%; height: 100%; }
+.hs-term {
+  position: relative; width: 72%; margin: -10% 0 0 auto;
+  border-radius: 9px; overflow: hidden; background: #000;
+  box-shadow: 0 24px 48px -20px rgb(0 0 0 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.hs-bar {
+  display: flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px;
+  background: #e9e9ed; color: #4a4f57; font-size: 11px;
+}
+.hs-bar i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.hs-bar i:nth-child(2) { background: #febc2e; }
+.hs-bar i:nth-child(3) { background: #28c840; }
+.hs-bar span { margin: 0 auto; padding-right: 39px; }
+.hs-body { padding: 8px 10px 10px; color: #e8eaed; font: 11px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.hs-body p { margin: 0; padding-left: 14px; text-indent: -14px; overflow-wrap: anywhere; }
+.hs-body p + p { margin-top: 3px; }
+.hs-body .pr { padding: 2px 4px 2px 18px; background: #2b2f36; }
+.hs-body .pr::before { content: ">\A0"; }
+.hs-body .tl::before, .hs-body .say::before { content: "\25CF\A0"; }
+.hs-body .tl::before { color: #3fb950; }
+.hs-body .out { margin-top: 0; padding-left: 28px; color: #8b929c; }
+.hs-body .out::before { content: "\23BF\A0"; }
+
+.hs-switch { display: none; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.js .hs-switch { display: flex; }
 .btn {
   display: inline-block; padding: 10px 18px; border: 1px solid var(--line); border-radius: 10px;
   color: var(--text); background: var(--surface); font-weight: 600; text-decoration: none;
@@ -242,7 +285,7 @@ h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 30px); }
 }
 .moment:hover, .chip:hover { border-color: var(--accent); }
 .moment .tm, .chip .tm { color: var(--accent-text); font-weight: 700; font-variant-numeric: tabular-nums; }
-.moment[aria-current="true"], .chip[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.moment[aria-current="true"], .chip[aria-current="true"], .hs-switch .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 
 /* Try the viewer */
 .try { padding: 72px 0 0; }
@@ -383,6 +426,10 @@ h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 30px); }
 .fl-dialog img { display: block; max-width: 100%; max-height: calc(92vh - 80px); width: auto; height: auto; margin: 0 auto; }
 
 @media (max-width: 960px) {
+  .hero { grid-template-columns: 1fr; text-align: center; }
+  .hero h1, .hero .lead { margin-inline: auto; }
+  .hero .actions, .hs-switch { justify-content: center; }
+  .hs { width: min(100%, 640px); margin: 40px auto 0; text-align: left; }
   .fl-cols { grid-template-columns: 1fr; }
   .fl-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fl-rail [role=tab]:nth-child(n+4) { border-top: 1px solid var(--line); }
@@ -416,6 +463,9 @@ h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 30px); }
   .nav { order: 3; flex-basis: 100%; gap: 4px 14px; }
   .theme { margin-left: auto; }
   .hero { padding-top: 40px; }
+  .hs { margin-top: 28px; }
+  .hs-hub { width: 100%; }
+  .hs-term { width: 94%; margin-top: -8%; }
   .lead { font-size: 17px; }
   .cards { grid-template-columns: 1fr; }
   .how, .features, .try, .flow { padding-top: 56px; }
@@ -435,7 +485,7 @@ h2 { margin: 0 0 8px; font-size: clamp(24px, 3vw, 30px); }
 }
 
 @media print {
-  .bar, .skip, .fold-all, .film, .try, .moments, .watch { display: none; }
+  .bar, .skip, .fold-all, .film, .try, .moments, .watch, .hs-switch { display: none; }
   .js .panels .panel[hidden] { display: block; }
   .js .fl-panel[hidden] { display: block; }
   .fl-nav, .fl-speed, #fl-replay, .fl-video { display: none; }
